@@ -1,5 +1,5 @@
-const CACHE_NAME = "gym-tracker-v1";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./sw.js"];
+const CACHE_NAME = "gym-tracker-v2";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./sw.js", "./icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
