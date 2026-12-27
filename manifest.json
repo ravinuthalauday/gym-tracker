@@ -1,10 +1,10 @@
 {
-  "name": "Hybrid Strength & Conditioning Tracker",
-  "short_name": "METRIC Gym Tracker",
+  "name": "METRIC — Personal Fitness Studio",
+  "short_name": "Metric",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
   "icons": [
     {
       "src": "icon.png",

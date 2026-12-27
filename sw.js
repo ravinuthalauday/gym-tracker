@@ -1,4 +1,4 @@
-const CACHE_NAME = "gym-tracker-v2";
+const CACHE_NAME = "metric-fitness-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./sw.js", "./icon.png"];
 
 self.addEventListener("install", (event) => {
