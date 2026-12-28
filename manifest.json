@@ -1,15 +1,16 @@
 {
-  "name": "METRIC — Personal Fitness Studio",
-  "short_name": "Metric",
+  "name": "FORTIS TEMPLE — Personal Training Log",
+  "short_name": "Fortis Temple",
+  "description": "Offline-first personal training log for Push, Pull, Flex, Lower, Upper, and HIIT.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b0d12",
-  "theme_color": "#0b0d12",
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "./fortis-temple.jpeg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }

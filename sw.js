@@ -1,9 +1,17 @@
-const CACHE_NAME = "metric-fitness-v3";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./sw.js", "./icon.png"];
+const CACHE_NAME = "fortis-temple-v1";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./sw.js",
+  "./fortis-temple.jpeg"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => {
+      return Promise.allSettled(ASSETS.map((url) => cache.add(url)));
+    })
   );
   self.skipWaiting();
 });
