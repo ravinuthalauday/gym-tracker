@@ -1,4 +1,4 @@
-const CACHE_NAME = "fortis-temple-v1";
+const CACHE_NAME = "fortis-temple-v2";
 const ASSETS = [
   "./",
   "./index.html",
