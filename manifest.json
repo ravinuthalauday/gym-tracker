@@ -1,7 +1,7 @@
 {
   "name": "FORTIS TEMPLE — Personal Training Log",
   "short_name": "Fortis Temple",
-  "description": "Offline-first personal training and daily nutrition log for Push, Pull, Flex, Lower, Upper, and HIIT.",
+  "description": "Offline-first personal training and daily nutrition log with live calorie lookup.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#07080b",

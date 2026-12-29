@@ -1,15 +1,9 @@
-# FORTIS TEMPLE — Personal Training & Nutrition Log (v4)
+# FORTIS TEMPLE — Personal Training & Nutrition Log (v6)
 
-Offline-first PWA powered by AngularJS for reactive multi-row food & water logging, daily/weekly/monthly exports, and a 6-day Lyfta-friendly training split.
-
-## Files to Upload to GitHub
-- `index.html`
-- `sw.js`
-- `manifest.json`
-- `fortis-temple.jpeg` (your exact logo image)
-
-## What's New in v4
-- **Multi-Row Food Logging:** Breakfast, Lunch, Snacks, and Dinner are stacked rows with a **`+ Add Item`** button on each meal.
-- **Preloaded Common Foods:** Pick from a built-in list (Eggs, Oats, Chicken Breast, Rice, Banana, Paneer, Protein Shake, etc.) that auto-fills default calories—or type any custom food.
-- **Water Intake Beside Every Meal:** Each meal row has its own Water log with **`oz` / `ml`** selector and **`+`** quick-add button, all summed automatically into daily liters/oz.
-- **Daily, Weekly & Monthly Export:** Export your logs for the current **Day**, last **7 Days (Week)**, last **30 Days (Month)**, or **All Data** as JSON backup.
+## What's Fixed & New in v6
+- **No Duplicate Sessions:** Clicking **Mark Session Complete** for the same date & split updates that day's existing entry instead of creating a second duplicate session.
+- **Local Timezone Dates:** Uses your device's local date (`YYYY-MM-DD`) instead of UTC so late-evening workouts export on the right day.
+- **Day-Wise Auto Downloads:**
+  - **Export Today (Daily)** always includes today's live workout & food log (even if you haven't clicked Complete yet).
+  - **Export Last 7 Days (Weekly)** and **Export Last 30 Days (Monthly)** automatically download **separate day-wise JSON files** (one file per date).
+- **Food Weight Unit Selector (`g` / `oz`):** Every food row now has a numeric weight box plus a **`g` / `oz`** dropdown that recalculates `kcal` live when you switch units.

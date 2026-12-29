@@ -17,13 +17,12 @@
 
   <!-- Link Share Preview -->
   <meta property="og:title" content="FORTIS TEMPLE — Personal Training Log" />
-  <meta property="og:description" content="Offline-first personal training and daily nutrition log for Push, Pull, Flex, Lower, Upper, and HIIT." />
+  <meta property="og:description" content="Offline-first personal training and daily nutrition log with live calorie lookup." />
   <meta property="og:url" content="https://ravinuthalauday.github.io/gym-tracker/" />
   <meta property="og:image" content="https://ravinuthalauday.github.io/gym-tracker/fortis-temple.jpeg" />
   <meta property="og:type" content="website" />
 
   <link rel="manifest" href="./manifest.json" />
-  <!-- AngularJS (Lightweight, zero-build, works directly on GitHub Pages) -->
   <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
 
   <style>
@@ -85,7 +84,7 @@
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 14px 80px;
     }
@@ -102,7 +101,7 @@
       padding: 12px 18px;
     }
     .top-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -265,9 +264,10 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-    .btn-sm { padding: 5px 10px; font-size: 0.7rem; }
+    .btn-sm { padding: 6px 10px; font-size: 0.68rem; }
     .btn-ghost { background: transparent; color: var(--gold-light); border-color: var(--border); }
     .btn-water { background: rgba(56, 189, 248, 0.14); color: var(--water); border-color: rgba(56, 189, 248, 0.35); }
+    .btn-lookup { background: rgba(46, 160, 114, 0.16); color: #5eead4; border-color: rgba(46, 160, 114, 0.4); }
     .btn-danger { background: transparent; color: var(--danger); border-color: rgba(217,95,95,0.35); padding: 6px 9px; }
     .btn-done { background: var(--success); border-color: var(--success); color: #05140e; }
 
@@ -338,18 +338,26 @@
       color: var(--water);
       font-weight: 700;
     }
-    .water-inline input { width: 76px; }
+    .water-inline input { width: 74px; }
     .water-inline select { width: 64px; }
 
     .food-row {
       display: grid;
-      grid-template-columns: 1.3fr 1.2fr 0.75fr 0.65fr auto;
-      gap: 8px;
+      grid-template-columns: 1.1fr 1.2fr 0.6fr 0.45fr auto 0.6fr auto;
+      gap: 7px;
       align-items: center;
       margin-bottom: 8px;
     }
     .food-row select, .food-row input { width: 100%; font-family: var(--font-sans); font-size: 0.82rem; }
     .food-row input[type="number"] { font-family: var(--font-mono); }
+    .lookup-hint {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      margin-top: -4px;
+      margin-bottom: 8px;
+      padding-left: 2px;
+    }
 
     .extras-grid {
       display: grid;
@@ -397,11 +405,11 @@
     .footer-logo { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border); overflow: hidden; background: #000; }
     .footer-logo img { width: 100%; height: 100%; object-fit: cover; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 960px) {
       .day-strip { grid-template-columns: repeat(3, 1fr); }
       .exercise-row { grid-template-columns: 1fr 1fr; }
       .exercise-row .ex-info { grid-column: 1 / -1; }
-      .food-row { grid-template-columns: 1fr 1fr; }
+      .food-row { grid-template-columns: 1fr 1fr 0.6fr; }
       .food-row .food-preset { grid-column: 1 / -1; }
       .logo-frame { width: 76px; height: 76px; }
     }
@@ -478,8 +486,8 @@
                 <option value="kg">kg</option>
               </select>
             </div>
-            <button class="btn" ng-class="{'btn-done': justSaved}" ng-click="markComplete()">
-              {{ justSaved ? 'Session Logged' : 'Mark Session Complete' }}
+            <button class="btn" ng-class="{'btn-done': isCurrentDayCompleted() || justSaved}" ng-click="markComplete()">
+              {{ justSaved ? 'Saved' : (isCurrentDayCompleted() ? 'Update Completed Session' : 'Mark Session Complete') }}
             </button>
           </div>
         </div>
@@ -548,10 +556,10 @@
         </div>
       </div>
 
-      <!-- MULTI-ROW FOOD + WATER LOG -->
+      <!-- MULTI-ROW FOOD + WATER LOG WITH GRAMS / OZ UNIT SELECTOR -->
       <div class="card card-gold">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-          <h3 class="section-title" style="margin-bottom:0;">Food &amp; Water Intake (Multi-Row)</h3>
+          <h3 class="section-title" style="margin-bottom:0;">Food &amp; Water Intake (Live Auto-Calorie)</h3>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <span class="pill">FOOD <strong>{{ getTotalCalories() }} kcal</strong></span>
             <span class="pill water">WATER <strong>{{ getTotalWaterOz() }} oz / {{ getTotalWaterMl() }} ml</strong></span>
@@ -578,15 +586,25 @@
             </div>
           </div>
 
-          <!-- Multiple food rows per meal -->
-          <div class="food-row" ng-repeat="row in currentLog.meals[meal] track by $index">
-            <select class="food-preset" ng-model="row.preset" ng-options="p.name as p.label for p in COMMON_FOODS" ng-change="applyPreset(row)">
-              <option value="">-- Choose common food --</option>
-            </select>
-            <input type="text" placeholder="Custom food name" ng-model="row.name" ng-change="save()" />
-            <input type="text" placeholder="Weight (g/oz)" ng-model="row.weight" ng-change="save()" />
-            <input type="number" placeholder="kcal" ng-model="row.cal" ng-change="save()" />
-            <button class="btn btn-danger" title="Remove row" ng-click="removeFoodRow(meal, $index)" ng-show="currentLog.meals[meal].length > 1">×</button>
+          <!-- Multiple food rows per meal with explicit g / oz dropdown -->
+          <div ng-repeat="row in currentLog.meals[meal] track by $index">
+            <div class="food-row">
+              <select class="food-preset" ng-model="row.preset" ng-options="p.name as p.label for p in COMMON_FOODS" ng-change="applyPreset(row)">
+                <option value="">-- Common food --</option>
+              </select>
+              <input type="text" placeholder="Custom food (e.g. salmon)" ng-model="row.name" ng-keydown="$event.keyCode === 13 && lookupCalories(row)" ng-change="save()" />
+              <input type="number" step="0.1" placeholder="Weight" ng-model="row.weightVal" ng-change="onWeightChange(row)" />
+              <select ng-model="row.weightUnit" ng-change="onWeightChange(row)">
+                <option value="g">g</option>
+                <option value="oz">oz</option>
+              </select>
+              <button class="btn btn-sm btn-lookup" title="Auto-calculate calories from USDA" ng-click="lookupCalories(row)" ng-disabled="row.loading">
+                {{ row.loading ? '...' : 'Calc' }}
+              </button>
+              <input type="number" placeholder="kcal" ng-model="row.cal" ng-change="save()" />
+              <button class="btn btn-danger" title="Remove row" ng-click="removeFoodRow(meal, $index)" ng-show="currentLog.meals[meal].length > 1">×</button>
+            </div>
+            <div class="lookup-hint" ng-if="row.sourceNote">{{ row.sourceNote }}</div>
           </div>
         </div>
 
@@ -609,10 +627,10 @@
       <div class="card">
         <h3 class="section-title">Quick Notes &amp; Posture Tips</h3>
         <ul class="notes-list">
-          <li><strong>Multi-Row Food &amp; Water:</strong> Click <strong>+ Add Item</strong> on any meal to add multiple foods, or pick a preloaded common item to auto-fill estimated calories.</li>
+          <li><strong>No Duplicate Logs:</strong> Clicking <strong>Mark Session Complete</strong> updates the existing entry for that date and split instead of creating a duplicate.</li>
+          <li><strong>Day-Wise Exports:</strong> Exporting <strong>Daily</strong> always grabs your live day's data. Exporting <strong>Weekly</strong> or <strong>Monthly</strong> automatically downloads separate day-wise files (one per date).</li>
+          <li><strong>Grams or Oz:</strong> Pick <code>g</code> or <code>oz</code> on every food row and tap <strong>Calc</strong> for automatic USDA calorie lookup.</li>
           <li><strong>Lyfta Posture Check:</strong> Full, clear names (like <em>Overhead Press</em> instead of <em>OHP</em>) make it easy to look up posture in Lyfta.</li>
-          <li><strong>Dumbbell Logging:</strong> Stay consistent—log either per-hand (e.g., <code>10x10</code>) or combined total (e.g., <code>20x10</code>).</li>
-          <li><strong>Offline Safety:</strong> Changes save automatically in your browser. Export Daily, Weekly, or Monthly backups in <strong>Analytics &amp; Export</strong>.</li>
         </ul>
       </div>
     </section>
@@ -627,10 +645,11 @@
             <strong style="color:var(--gold-light); font-family:var(--font-serif);">{{ h.day }} — {{ h.split }}</strong>
             <div style="font-size:0.74rem; color:var(--muted); font-family:var(--font-mono);">{{ h.date }}</div>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
             <span class="pill">BW <strong>{{ h.bw }}</strong></span>
             <span class="pill">KCAL <strong>{{ h.cal }}</strong></span>
             <span class="pill water">H2O <strong>{{ h.water }}</strong></span>
+            <button class="btn btn-sm btn-danger" title="Delete entry" ng-click="deleteHistory($index)">×</button>
           </div>
         </div>
       </div>
@@ -658,14 +677,14 @@
       </div>
 
       <div class="card card-gold">
-        <h3 class="section-title">Export Data (Daily / Weekly / Monthly)</h3>
+        <h3 class="section-title">Export Day-Wise Files (Daily / Weekly / Monthly)</h3>
         <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">
-          Download your workout and nutrition logs filtered by timeframe, or restore from a previous backup.
+          Weekly and Monthly exports automatically download separate day-wise JSON files (one file per date). Daily always includes your live current day even before marking complete.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" ng-click="exportRange('daily')">Export Today (Daily)</button>
-          <button class="btn btn-ghost" ng-click="exportRange('weekly')">Export Last 7 Days (Weekly)</button>
-          <button class="btn btn-ghost" ng-click="exportRange('monthly')">Export Last 30 Days (Monthly)</button>
+          <button class="btn" ng-click="exportRange('daily')">Export Today (Daily File)</button>
+          <button class="btn btn-ghost" ng-click="exportRange('weekly')">Export Last 7 Days (Day-Wise)</button>
+          <button class="btn btn-ghost" ng-click="exportRange('monthly')">Export Last 30 Days (Day-Wise)</button>
           <button class="btn btn-ghost" ng-click="exportRange('all')">Export Full Backup</button>
           <label class="btn btn-ghost" style="cursor:pointer;">
             Import JSON
@@ -697,14 +716,24 @@
         </div>
         <span><strong style="color:var(--gold-light); font-family:var(--font-serif); letter-spacing:0.1em;">FORTIS TEMPLE</strong> · Personal Training Log</span>
       </div>
-      <span>AngularJS · Local-first PWA · Push · Pull · Flex · Lower · Upper · HIIT</span>
+      <span>AngularJS · USDA Live Lookup · Local-first PWA (v6)</span>
     </footer>
   </div>
 
   <script>
     angular.module('fortisApp', [])
-      .controller('MainCtrl', function($scope, $interval) {
-        const STORE_KEY = "fortis_temple_log_v4";
+      .controller('MainCtrl', function($scope, $http, $interval) {
+        const STORE_KEY = "fortis_temple_log_v6";
+        const CACHE_KEY = "fortis_temple_food_cache_v1";
+
+        // Local YYYY-MM-DD (avoids UTC midnight date-shift bug)
+        function getLocalDateStr(dateObj) {
+          const d = dateObj || new Date();
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return `${y}-${m}-${day}`;
+        }
 
         $scope.activeTab = 'daily';
         $scope.justSaved = false;
@@ -719,19 +748,116 @@
         };
 
         $scope.COMMON_FOODS = [
-          { name: "Boiled Eggs (2)", weight: "100g", cal: 155, label: "Boiled Eggs (2) — ~155 kcal" },
-          { name: "Oats (Cooked)", weight: "150g", cal: 110, label: "Oats (Cooked) — ~110 kcal" },
-          { name: "Banana (1 medium)", weight: "120g", cal: 105, label: "Banana (1 med) — ~105 kcal" },
-          { name: "Chicken Breast (Grilled)", weight: "150g", cal: 248, label: "Chicken Breast — ~248 kcal" },
-          { name: "White Rice (Cooked)", weight: "150g", cal: 195, label: "White Rice — ~195 kcal" },
-          { name: "Chapati / Roti (2)", weight: "80g", cal: 210, label: "Chapati / Roti (2) — ~210 kcal" },
-          { name: "Paneer", weight: "100g", cal: 265, label: "Paneer — ~265 kcal" },
-          { name: "Greek Yogurt", weight: "170g", cal: 100, label: "Greek Yogurt — ~100 kcal" },
-          { name: "Peanut Butter (1 tbsp)", weight: "16g", cal: 95, label: "Peanut Butter — ~95 kcal" },
-          { name: "Almonds (Handful)", weight: "28g", cal: 165, label: "Almonds — ~165 kcal" },
-          { name: "Mixed Dal / Lentils", weight: "200g", cal: 230, label: "Dal / Lentils — ~230 kcal" },
-          { name: "Idli (2) with Sambar", weight: "180g", cal: 190, label: "Idli (2) + Sambar — ~190 kcal" }
+          { name: "Boiled Eggs (2)", weightVal: 100, weightUnit: "g", cal: 155, per100: 155, label: "Boiled Eggs (2) — ~155 kcal" },
+          { name: "Oats (Cooked)", weightVal: 150, weightUnit: "g", cal: 110, per100: 73, label: "Oats (Cooked) — ~110 kcal" },
+          { name: "Banana (1 medium)", weightVal: 120, weightUnit: "g", cal: 105, per100: 89, label: "Banana (1 med) — ~105 kcal" },
+          { name: "Chicken Breast (Grilled)", weightVal: 150, weightUnit: "g", cal: 248, per100: 165, label: "Chicken Breast — ~248 kcal" },
+          { name: "White Rice (Cooked)", weightVal: 150, weightUnit: "g", cal: 195, per100: 130, label: "White Rice — ~195 kcal" },
+          { name: "Chapati / Roti (2)", weightVal: 80, weightUnit: "g", cal: 210, per100: 262, label: "Chapati / Roti (2) — ~210 kcal" },
+          { name: "Paneer", weightVal: 100, weightUnit: "g", cal: 265, per100: 265, label: "Paneer — ~265 kcal" },
+          { name: "Greek Yogurt", weightVal: 170, weightUnit: "g", cal: 100, per100: 59, label: "Greek Yogurt — ~100 kcal" },
+          { name: "Peanut Butter (1 tbsp)", weightVal: 16, weightUnit: "g", cal: 95, per100: 588, label: "Peanut Butter — ~95 kcal" },
+          { name: "Almonds (Handful)", weightVal: 28, weightUnit: "g", cal: 165, per100: 579, label: "Almonds — ~165 kcal" },
+          { name: "Mixed Dal / Lentils", weightVal: 200, weightUnit: "g", cal: 230, per100: 115, label: "Dal / Lentils — ~230 kcal" },
+          { name: "Idli (2) with Sambar", weightVal: 180, weightUnit: "g", cal: 190, per100: 105, label: "Idli (2) + Sambar — ~190 kcal" }
         ];
+
+        const OFFLINE_PER_100G = {
+          "chicken": 165, "chicken breast": 165, "chicken thigh": 209,
+          "salmon": 208, "tuna": 132, "shrimp": 99, "tilapia": 128,
+          "egg": 155, "eggs": 155, "egg white": 52,
+          "rice": 130, "white rice": 130, "brown rice": 112, "quinoa": 120,
+          "oats": 71, "oatmeal": 71, "bread": 265, "chapati": 262, "roti": 262, "dosa": 168, "idli": 105,
+          "paneer": 265, "tofu": 76, "milk": 61, "yogurt": 59, "greek yogurt": 59, "curd": 60, "cheese": 402,
+          "banana": 89, "apple": 52, "orange": 47, "mango": 60, "avocado": 160, "berries": 57,
+          "potato": 77, "sweet potato": 86, "broccoli": 34, "spinach": 23, "vegetables": 45,
+          "almonds": 579, "peanuts": 567, "peanut butter": 588, "walnuts": 654, "cashews": 553,
+          "dal": 116, "lentils": 116, "chickpeas": 164, "beans": 127,
+          "olive oil": 884, "butter": 717, "ghee": 900, "whey": 380, "protein bar": 360
+        };
+
+        let foodCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+
+        function toGrams(val, unit) {
+          const num = parseFloat(val);
+          if (isNaN(num) || num <= 0) return 100;
+          return unit === "oz" ? (num * 28.3495) : num;
+        }
+
+        function scaleFromPer100(per100, val, unit) {
+          const grams = toGrams(val, unit);
+          return Math.round((per100 * grams) / 100);
+        }
+
+        $scope.onWeightChange = function(row) {
+          if (row.per100) {
+            row.cal = scaleFromPer100(row.per100, row.weightVal, row.weightUnit || 'g');
+          }
+          $scope.save();
+        };
+
+        $scope.lookupCalories = function(row) {
+          const q = (row.name || "").trim().toLowerCase();
+          if (!q) return;
+          if (!row.weightVal) row.weightVal = 100;
+          if (!row.weightUnit) row.weightUnit = "g";
+
+          if (foodCache[q]) {
+            row.per100 = foodCache[q].per100;
+            row.cal = scaleFromPer100(row.per100, row.weightVal, row.weightUnit);
+            row.sourceNote = `Matched: ${foodCache[q].label} (${row.per100} kcal/100g · cached)`;
+            $scope.save();
+            return;
+          }
+
+          row.loading = true;
+          row.sourceNote = "Looking up USDA nutrition...";
+          const url = "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&pageSize=3&query=" + encodeURIComponent(q);
+
+          $http.get(url).then(function(res) {
+            row.loading = false;
+            const foods = (res.data && res.data.foods) || [];
+            let per100 = null;
+            let matchedName = q;
+
+            for (let i = 0; i < foods.length; i++) {
+              const nutrients = foods[i].foodNutrients || [];
+              const kcalObj = nutrients.find(n => n.nutrientNumber === "1008" || (n.nutrientName === "Energy" && (n.unitName || "").toUpperCase() === "KCAL"));
+              if (kcalObj && kcalObj.value > 0) {
+                per100 = Math.round(kcalObj.value);
+                matchedName = foods[i].description || q;
+                break;
+              }
+            }
+
+            if (per100) {
+              foodCache[q] = { per100, label: matchedName };
+              localStorage.setItem(CACHE_KEY, JSON.stringify(foodCache));
+              row.per100 = per100;
+              row.cal = scaleFromPer100(per100, row.weightVal, row.weightUnit);
+              row.sourceNote = `USDA: ${matchedName} (${per100} kcal/100g)`;
+              $scope.save();
+            } else {
+              applyOfflineFallback(row, q);
+            }
+          }, function() {
+            row.loading = false;
+            applyOfflineFallback(row, q);
+          });
+        };
+
+        function applyOfflineFallback(row, q) {
+          const hitKey = Object.keys(OFFLINE_PER_100G).find(k => q.includes(k));
+          if (hitKey) {
+            const per100 = OFFLINE_PER_100G[hitKey];
+            row.per100 = per100;
+            row.cal = scaleFromPer100(per100, row.weightVal, row.weightUnit);
+            row.sourceNote = `Offline est.: ${hitKey} (${per100} kcal/100g)`;
+          } else {
+            row.sourceNote = "Not found automatically — enter kcal manually.";
+          }
+          $scope.save();
+        }
 
         $scope.SPLIT = [
           {
@@ -809,7 +935,7 @@
 
         function ensureDayLog(id) {
           const split = $scope.SPLIT.find(s => s.id === id) || $scope.SPLIT[0];
-          const today = new Date().toISOString().split("T")[0];
+          const today = getLocalDateStr();
           if (!$scope.state.logs[id]) {
             $scope.state.logs[id] = {
               date: today, bw: "", items: [], meals: {}, waterByMeal: {}, shake: "None",
@@ -817,12 +943,15 @@
             };
           }
           const log = $scope.state.logs[id];
+          if (!log.date) log.date = today;
           split.exercises.forEach((ex, i) => {
             if (!log.items[i]) log.items[i] = { selected: ex.options[0], s1: "", s2: "", s3: "" };
           });
           $scope.MEALS.forEach(m => {
             if (!Array.isArray(log.meals[m]) || log.meals[m].length === 0) {
-              log.meals[m] = [{ preset: "", name: "", weight: "", cal: "" }];
+              log.meals[m] = [{ preset: "", name: "", weightVal: null, weightUnit: "g", cal: "", per100: null }];
+            } else {
+              log.meals[m].forEach(r => { if (!r.weightUnit) r.weightUnit = "g"; });
             }
             if (!log.waterByMeal[m]) {
               log.waterByMeal[m] = { amount: 0, unit: "oz" };
@@ -843,7 +972,7 @@
         };
 
         $scope.addFoodRow = function(meal) {
-          $scope.currentLog.meals[meal].push({ preset: "", name: "", weight: "", cal: "" });
+          $scope.currentLog.meals[meal].push({ preset: "", name: "", weightVal: null, weightUnit: "g", cal: "", per100: null });
           $scope.save();
         };
 
@@ -858,8 +987,11 @@
           const found = $scope.COMMON_FOODS.find(f => f.name === row.preset);
           if (found) {
             row.name = found.name;
-            row.weight = found.weight;
+            row.weightVal = found.weightVal;
+            row.weightUnit = found.weightUnit;
             row.cal = found.cal;
+            row.per100 = found.per100;
+            row.sourceNote = `Preset: ${found.name} (${found.per100} kcal/100g)`;
             $scope.save();
           }
         };
@@ -899,41 +1031,100 @@
           return hit ? hit.bw : "—";
         };
 
+        // Prevent duplicate session logging for the same date + split
+        $scope.isCurrentDayCompleted = function() {
+          const targetDate = $scope.currentLog.date || getLocalDateStr();
+          return $scope.state.history.some(h => h.date === targetDate && h.split === $scope.currentSplit.split);
+        };
+
         $scope.markComplete = function() {
-          $scope.state.history.unshift({
-            date: $scope.currentLog.date || new Date().toISOString().split("T")[0],
+          const targetDate = $scope.currentLog.date || getLocalDateStr();
+          const entry = {
+            date: targetDate,
             day: $scope.currentSplit.day,
             split: $scope.currentSplit.split,
             bw: $scope.currentLog.bw ? ($scope.currentLog.bw + " " + $scope.state.unit) : "—",
             cal: $scope.getTotalCalories() + " kcal",
             water: $scope.getTotalWaterOz() + " oz (" + $scope.getTotalWaterMl() + " ml)",
             snapshot: angular.copy($scope.currentLog)
-          });
+          };
+          const existingIdx = $scope.state.history.findIndex(h => h.date === targetDate && h.split === $scope.currentSplit.split);
+          if (existingIdx !== -1) {
+            $scope.state.history[existingIdx] = entry;
+          } else {
+            $scope.state.history.unshift(entry);
+          }
           $scope.save();
           $scope.justSaved = true;
-          $interval(() => { $scope.justSaved = false; }, 1600, 1);
+          $interval(() => { $scope.justSaved = false; }, 1400, 1);
         };
 
-        // Export Daily / Weekly / Monthly / All
-        $scope.exportRange = function(range) {
-          const now = new Date();
-          const todayStr = now.toISOString().split("T")[0];
-          let filtered = $scope.state.history;
-          if (range === 'daily') {
-            filtered = $scope.state.history.filter(h => h.date === todayStr);
-          } else if (range === 'weekly') {
-            const cut = new Date(now.getTime() - 7 * 86400000).toISOString().split("T")[0];
-            filtered = $scope.state.history.filter(h => h.date >= cut);
-          } else if (range === 'monthly') {
-            const cut = new Date(now.getTime() - 30 * 86400000).toISOString().split("T")[0];
-            filtered = $scope.state.history.filter(h => h.date >= cut);
-          }
-          const payload = range === 'all' ? $scope.state : { range, exportedAt: todayStr, entries: filtered };
-          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        $scope.deleteHistory = function(idx) {
+          $scope.state.history.splice(idx, 1);
+          $scope.save();
+        };
+
+        function triggerDownload(filename, dataObj) {
+          const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: "application/json" });
           const a = document.createElement("a");
           a.href = URL.createObjectURL(blob);
-          a.download = `fortis-temple-${range}-${todayStr}.json`;
+          a.download = filename;
+          document.body.appendChild(a);
           a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(a.href), 500);
+        }
+
+        // Day-wise export (Daily includes live log even if not marked complete; Weekly/Monthly auto-download per date)
+        $scope.exportRange = function(range) {
+          const now = new Date();
+          const todayStr = getLocalDateStr(now);
+
+          if (range === 'all') {
+            triggerDownload(`fortis-temple-full-backup-${todayStr}.json`, $scope.state);
+            return;
+          }
+
+          if (range === 'daily') {
+            const targetDate = $scope.currentLog.date || todayStr;
+            const entry = {
+              date: targetDate,
+              day: $scope.currentSplit.day,
+              split: $scope.currentSplit.split,
+              bw: $scope.currentLog.bw ? ($scope.currentLog.bw + " " + $scope.state.unit) : "—",
+              cal: $scope.getTotalCalories() + " kcal",
+              water: $scope.getTotalWaterOz() + " oz (" + $scope.getTotalWaterMl() + " ml)",
+              snapshot: angular.copy($scope.currentLog)
+            };
+            triggerDownload(`fortis-temple-day-${targetDate}.json`, { date: targetDate, entries: [entry] });
+            return;
+          }
+
+          const daysBack = range === 'weekly' ? 7 : 30;
+          const cutDate = new Date(now.getTime() - daysBack * 86400000);
+          const cutStr = getLocalDateStr(cutDate);
+          const filtered = $scope.state.history.filter(h => h.date >= cutStr);
+
+          if (!filtered.length) {
+            alert(`No completed sessions found in the last ${daysBack} days.`);
+            return;
+          }
+
+          // Group by date and download one file per date
+          const byDate = {};
+          filtered.forEach(h => {
+            if (!byDate[h.date]) byDate[h.date] = [];
+            byDate[h.date].push(h);
+          });
+
+          Object.keys(byDate).sort().forEach((dateKey, idx) => {
+            setTimeout(() => {
+              triggerDownload(`fortis-temple-day-${dateKey}.json`, {
+                date: dateKey,
+                entries: byDate[dateKey]
+              });
+            }, idx * 250);
+          });
         };
 
         $scope.importFile = function(input) {
