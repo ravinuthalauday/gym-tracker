@@ -1,4 +1,4 @@
-const CACHE_NAME = "fortis-temple-v3";
+const CACHE_NAME = "fortis-temple-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,9 +9,7 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return Promise.allSettled(ASSETS.map((url) => cache.add(url)));
-    })
+    caches.open(CACHE_NAME).then((cache) => Promise.allSettled(ASSETS.map((u) => cache.add(u))))
   );
   self.skipWaiting();
 });

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" ng-app="fortisApp">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -23,19 +23,24 @@
   <meta property="og:type" content="website" />
 
   <link rel="manifest" href="./manifest.json" />
+  <!-- AngularJS (Lightweight, zero-build, works directly on GitHub Pages) -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+
   <style>
     :root {
       --bg: #07080b;
-      --surface: rgba(16, 18, 24, 0.9);
+      --surface: rgba(16, 18, 24, 0.92);
       --surface-solid: #11131a;
       --border: rgba(212, 175, 55, 0.24);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.09);
       --gold: #d4af37;
       --gold-light: #f0d479;
       --gold-dim: rgba(212, 175, 55, 0.14);
       --text: #f3f1eb;
       --muted: #9a968b;
       --success: #2ea072;
+      --danger: #d95f5f;
+      --water: #38bdf8;
       --radius: 14px;
       --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
@@ -48,7 +53,7 @@
       color: var(--text);
       font-family: var(--font-sans);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -80,9 +85,9 @@
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 16px 80px;
+      padding: 0 14px 80px;
     }
 
     header.top-bar {
@@ -93,22 +98,22 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      margin: 0 -16px 20px;
-      padding: 12px 20px;
+      margin: 0 -14px 18px;
+      padding: 12px 18px;
     }
     .top-inner {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .logo-frame {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border-radius: 14px;
       border: 1px solid rgba(212, 175, 55, 0.45);
       background: #000;
@@ -119,15 +124,15 @@
     .logo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-copy h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--gold-light);
       line-height: 1.1;
     }
     .brand-copy p {
-      margin-top: 5px;
-      font-size: 0.7rem;
+      margin-top: 4px;
+      font-size: 0.68rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--muted);
@@ -147,13 +152,14 @@
       color: var(--muted);
     }
     .pill strong { color: var(--gold-light); font-weight: 600; }
+    .pill.water strong { color: var(--water); }
 
     nav.tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border-subtle);
     }
     .tab-btn {
@@ -168,7 +174,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+    .tab-btn:hover { color: var(--text); }
     .tab-btn.active {
       color: var(--gold-light);
       background: var(--gold-dim);
@@ -180,13 +186,13 @@
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .day-btn {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 10px 6px;
+      padding: 9px 6px;
       text-align: center;
       cursor: pointer;
       color: var(--muted);
@@ -196,34 +202,22 @@
       background: linear-gradient(180deg, rgba(212,175,55,0.18), rgba(16,18,24,0.95));
       color: var(--text);
     }
-    .day-btn .day-name {
-      display: block;
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    .day-btn .day-name { display: block; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     .day-btn.active .day-name { color: var(--gold-light); }
-    .day-btn .day-split {
-      display: block;
-      margin-top: 2px;
-      font-family: var(--font-serif);
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
+    .day-btn .day-split { display: block; margin-top: 2px; font-family: var(--font-serif); font-size: 0.96rem; font-weight: 700; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 16px;
       backdrop-filter: blur(12px);
     }
     .card-gold { border-color: var(--border); }
     .section-title {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--gold-light);
       margin-bottom: 12px;
       letter-spacing: 0.03em;
@@ -233,173 +227,144 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .session-title h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
-    }
-    .session-title .meta-sub {
-      margin-top: 3px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--gold-light);
-    }
+    .session-title h2 { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+    .session-title .meta-sub { margin-top: 2px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--gold-light); }
 
-    .session-controls {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .session-controls { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label {
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    .field label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
       background: #0a0c12;
       border: 1px solid var(--border-subtle);
-      border-radius: 9px;
+      border-radius: 8px;
       color: var(--text);
-      padding: 8px 10px;
-      font-size: 0.85rem;
+      padding: 7px 9px;
+      font-size: 0.82rem;
       font-family: var(--font-mono);
       outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-    input[type="number"] { width: 104px; }
-    select { min-width: 78px; }
+    input:focus, select:focus { border-color: var(--gold); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 9px;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--gold);
       color: #0b0c0f;
       font-weight: 700;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       cursor: pointer;
     }
-    .btn-ghost {
-      background: transparent;
-      color: var(--gold-light);
-      border-color: var(--border);
-    }
-    .btn-done {
-      background: var(--success);
-      border-color: var(--success);
-      color: #05140e;
-    }
+    .btn-sm { padding: 5px 10px; font-size: 0.7rem; }
+    .btn-ghost { background: transparent; color: var(--gold-light); border-color: var(--border); }
+    .btn-water { background: rgba(56, 189, 248, 0.14); color: var(--water); border-color: rgba(56, 189, 248, 0.35); }
+    .btn-danger { background: transparent; color: var(--danger); border-color: rgba(217,95,95,0.35); padding: 6px 9px; }
+    .btn-done { background: var(--success); border-color: var(--success); color: #05140e; }
 
     /* Exercise Rows */
-    .exercise-list { display: flex; flex-direction: column; gap: 12px; }
+    .exercise-list { display: flex; flex-direction: column; gap: 10px; }
     .exercise-row {
       background: #0c0e14;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
       display: grid;
-      grid-template-columns: 1.6fr repeat(3, 1fr) auto;
-      gap: 10px;
+      grid-template-columns: 1.7fr repeat(3, 1fr) auto;
+      gap: 8px;
       align-items: end;
     }
     .ex-role {
       display: inline-block;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 2px 7px;
       border-radius: 999px;
       background: var(--gold-dim);
       color: var(--gold-light);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
-    .ex-select { width: 100%; font-family: var(--font-sans); font-size: 0.86rem; }
-    .ex-target { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
-    .ex-col-label {
-      display: block;
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .ex-input { width: 100% !important; padding: 7px 8px; font-size: 0.8rem; }
+    .ex-select { width: 100%; font-family: var(--font-sans); font-size: 0.84rem; }
+    .ex-target { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); margin-top: 3px; }
+    .ex-col-label { display: block; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .ex-input { width: 100%; }
 
-    /* Nutrition Grid */
-    .meal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px;
-    }
-    .meal-box {
-      background: #0c0e14;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .meal-box h3 {
-      font-family: var(--font-serif);
-      font-size: 0.98rem;
-      color: var(--gold-light);
-    }
-    .meal-row {
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr 0.8fr;
-      gap: 6px;
-    }
-    .meal-row input { width: 100%; padding: 6px 8px; font-size: 0.78rem; }
-
-    .extras-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    /* Timer */
-    .timer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .timer-display {
-      font-family: var(--font-mono);
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
-
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-    }
-    .stat-box {
+    /* Multi-Row Meal + Water Layout */
+    .meal-section {
       background: #0c0e14;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 14px;
+      margin-bottom: 12px;
     }
-    .stat-label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-    .stat-value { margin-top: 5px; font-family: var(--font-mono); font-size: 1.55rem; font-weight: 700; color: var(--gold-light); }
+    .meal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .meal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+    .water-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .water-inline label {
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--water);
+      font-weight: 700;
+    }
+    .water-inline input { width: 76px; }
+    .water-inline select { width: 64px; }
+
+    .food-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1.2fr 0.75fr 0.65fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .food-row select, .food-row input { width: 100%; font-family: var(--font-sans); font-size: 0.82rem; }
+    .food-row input[type="number"] { font-family: var(--font-mono); }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .timer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .timer-display { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--gold-light); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat-box { background: #0c0e14; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px; }
+    .stat-label { font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .stat-value { margin-top: 4px; font-family: var(--font-mono); font-size: 1.45rem; font-weight: 700; color: var(--gold-light); }
 
     .timeline-item {
       display: flex;
@@ -408,22 +373,17 @@
       gap: 10px;
       padding: 10px 12px;
       border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
     }
     .timeline-item:last-child { border-bottom: none; }
 
-    .notes-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
+    .notes-list { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.85rem; }
     .notes-list strong { color: var(--gold-light); }
 
     footer {
-      margin-top: 32px;
-      padding-top: 18px;
+      margin-top: 30px;
+      padding-top: 16px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
@@ -431,30 +391,30 @@
       gap: 12px;
       flex-wrap: wrap;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
     .footer-brand { display: flex; align-items: center; gap: 10px; }
-    .footer-logo { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); overflow: hidden; background: #000; }
+    .footer-logo { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border); overflow: hidden; background: #000; }
     .footer-logo img { width: 100%; height: 100%; object-fit: cover; }
-
-    .hidden { display: none !important; }
 
     @media (max-width: 860px) {
       .day-strip { grid-template-columns: repeat(3, 1fr); }
       .exercise-row { grid-template-columns: 1fr 1fr; }
       .exercise-row .ex-info { grid-column: 1 / -1; }
-      .logo-frame { width: 78px; height: 78px; }
+      .food-row { grid-template-columns: 1fr 1fr; }
+      .food-row .food-preset { grid-column: 1 / -1; }
+      .logo-frame { width: 76px; height: 76px; }
     }
     @media (max-width: 520px) {
-      .logo-frame { width: 68px; height: 68px; }
+      .logo-frame { width: 64px; height: 64px; }
       .session-controls { width: 100%; }
       .field { flex: 1 1 100px; }
-      input[type="number"], select { width: 100%; }
       .btn { width: 100%; }
+      .btn-sm, .btn-danger { width: auto; }
     }
   </style>
 </head>
-<body>
+<body ng-controller="MainCtrl">
   <div class="watermark" aria-hidden="true">
     <img src="./fortis-temple.jpeg" alt="" />
   </div>
@@ -473,46 +433,54 @@
         </div>
         <div class="status-strip">
           <span class="pill">SPLIT <strong>P · P · F · L · U · H</strong></span>
-          <span class="pill">COMPLETED <strong id="hdr-done">0</strong></span>
-          <span class="pill">MODE <strong>OFFLINE</strong></span>
+          <span class="pill">KCAL <strong>{{ getTotalCalories() }}</strong></span>
+          <span class="pill water">H2O <strong>{{ getTotalWaterOz() }} oz ({{ getTotalWaterMl() }} ml)</strong></span>
+          <span class="pill">DONE <strong>{{ state.history.length }}</strong></span>
         </div>
       </div>
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="daily">Daily Log (Workout + Food)</button>
-      <button class="tab-btn" data-tab="timeline">Timeline</button>
-      <button class="tab-btn" data-tab="analytics">Analytics</button>
-      <button class="tab-btn" data-tab="protocol">Protocol</button>
+      <button class="tab-btn" ng-class="{active: activeTab === 'daily'}" ng-click="activeTab = 'daily'">Daily Log (Workout + Food)</button>
+      <button class="tab-btn" ng-class="{active: activeTab === 'timeline'}" ng-click="activeTab = 'timeline'">Timeline</button>
+      <button class="tab-btn" ng-class="{active: activeTab === 'analytics'}" ng-click="activeTab = 'analytics'">Analytics &amp; Export</button>
+      <button class="tab-btn" ng-class="{active: activeTab === 'protocol'}" ng-click="activeTab = 'protocol'">Protocol</button>
     </nav>
 
-    <!-- TAB: DAILY LOG (WORKOUT + FOOD ON SAME PAGE) -->
-    <section id="tab-daily">
-      <div class="day-strip" id="day-strip"></div>
+    <!-- DAILY LOG TAB -->
+    <section ng-show="activeTab === 'daily'">
+      <div class="day-strip">
+        <button class="day-btn" ng-repeat="d in SPLIT" ng-class="{active: state.activeDay === d.id}" ng-click="selectDay(d.id)">
+          <span class="day-name">{{ d.day.slice(0,3) }}</span>
+          <span class="day-split">{{ d.split }}</span>
+        </button>
+      </div>
 
       <div class="card card-gold">
         <div class="session-header">
           <div class="session-title">
-            <h2 id="session-heading">Monday — Push & Core</h2>
-            <div class="meta-sub" id="session-sub">3 Primary · 2 Secondary · 1 Core · Lyfta-Friendly Names</div>
+            <h2>{{ currentSplit.title }}</h2>
+            <div class="meta-sub">{{ currentSplit.sub }}</div>
           </div>
           <div class="session-controls">
             <div class="field">
-              <label for="session-date">Today's Date</label>
-              <input type="date" id="session-date" />
+              <label>Today's Date</label>
+              <input type="date" ng-model="currentLog.date" ng-change="save()" />
             </div>
             <div class="field">
-              <label for="body-weight">Body Weight</label>
-              <input type="number" step="0.1" id="body-weight" placeholder="e.g. 165" />
+              <label>Body Weight</label>
+              <input type="number" step="0.1" placeholder="e.g. 165" ng-model="currentLog.bw" ng-change="save()" style="width:98px;" />
             </div>
             <div class="field">
-              <label for="weight-unit">Unit</label>
-              <select id="weight-unit">
+              <label>Unit</label>
+              <select ng-model="state.unit" ng-change="save()" style="width:70px;">
                 <option value="lbs">lbs</option>
                 <option value="kg">kg</option>
               </select>
             </div>
-            <button class="btn" id="complete-btn">Mark Session Complete</button>
+            <button class="btn" ng-class="{'btn-done': justSaved}" ng-click="markComplete()">
+              {{ justSaved ? 'Session Logged' : 'Mark Session Complete' }}
+            </button>
           </div>
         </div>
       </div>
@@ -522,14 +490,14 @@
         <div class="timer-bar">
           <div>
             <div class="stat-label">Rest Timer</div>
-            <div class="timer-display" id="timer-display">01:30</div>
+            <div class="timer-display">{{ formatTimer() }}</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-ghost" onclick="setTimer(60)">60s</button>
-            <button class="btn btn-ghost" onclick="setTimer(90)">90s</button>
-            <button class="btn btn-ghost" onclick="setTimer(120)">120s</button>
-            <button class="btn" id="timer-toggle" onclick="toggleTimer()">Start</button>
-            <button class="btn btn-ghost" onclick="resetTimer()">Reset</button>
+            <button class="btn btn-sm btn-ghost" ng-click="setTimer(60)">60s</button>
+            <button class="btn btn-sm btn-ghost" ng-click="setTimer(90)">90s</button>
+            <button class="btn btn-sm btn-ghost" ng-click="setTimer(120)">120s</button>
+            <button class="btn btn-sm" ng-click="toggleTimer()">{{ timerRunning ? 'Pause' : 'Start' }}</button>
+            <button class="btn btn-sm btn-ghost" ng-click="resetTimer()">Reset</button>
           </div>
         </div>
       </div>
@@ -537,7 +505,28 @@
       <!-- WORKOUT LOG -->
       <div class="card">
         <h3 class="section-title">Workout Log</h3>
-        <div class="exercise-list" id="exercise-list"></div>
+        <div class="exercise-list">
+          <div class="exercise-row" ng-repeat="ex in currentSplit.exercises track by $index">
+            <div class="ex-info">
+              <span class="ex-role">{{ ex.role }}</span>
+              <select class="ex-select" ng-model="currentLog.items[$index].selected" ng-options="o for o in ex.options" ng-change="save()"></select>
+              <div class="ex-target">Target: {{ ex.target }}</div>
+            </div>
+            <div>
+              <span class="ex-col-label">Set 1 ({{ state.unit }}×reps)</span>
+              <input class="ex-input" type="text" placeholder="e.g. 20x10" ng-model="currentLog.items[$index].s1" ng-change="save()" />
+            </div>
+            <div>
+              <span class="ex-col-label">Set 2 ({{ state.unit }}×reps)</span>
+              <input class="ex-input" type="text" placeholder="e.g. 20x10" ng-model="currentLog.items[$index].s2" ng-change="save()" />
+            </div>
+            <div>
+              <span class="ex-col-label">Set 3 ({{ state.unit }}×reps)</span>
+              <input class="ex-input" type="text" placeholder="e.g. 20x8" ng-model="currentLog.items[$index].s3" ng-change="save()" />
+            </div>
+            <button class="btn btn-sm btn-ghost" ng-click="startQuickRest(90)">90s</button>
+          </div>
+        </div>
       </div>
 
       <!-- ADDITIONAL WORKOUT -->
@@ -545,43 +534,73 @@
         <h3 class="section-title">Additional Workout (Optional)</h3>
         <div class="extras-grid">
           <div class="field">
-            <label for="extra-name">Activity</label>
-            <input type="text" id="extra-name" placeholder="e.g. Incline Treadmill Walk" />
+            <label>Activity</label>
+            <input type="text" placeholder="e.g. Incline Treadmill Walk" ng-model="currentLog.extraName" ng-change="save()" />
           </div>
           <div class="field">
-            <label for="extra-time">Time (min)</label>
-            <input type="number" id="extra-time" placeholder="e.g. 20" />
+            <label>Time (min)</label>
+            <input type="number" placeholder="e.g. 20" ng-model="currentLog.extraTime" ng-change="save()" />
           </div>
           <div class="field">
-            <label for="extra-cal">Calories Burnt (est.)</label>
-            <input type="number" id="extra-cal" placeholder="e.g. 150" />
+            <label>Calories Burnt (est.)</label>
+            <input type="number" placeholder="e.g. 150" ng-model="currentLog.extraCal" ng-change="save()" />
           </div>
         </div>
       </div>
 
-      <!-- NUTRITION & DAILY INTAKE (SAME PAGE) -->
+      <!-- MULTI-ROW FOOD + WATER LOG -->
       <div class="card card-gold">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
-          <h3 class="section-title" style="margin-bottom:0;">Food, Protein &amp; Water Intake</h3>
-          <span class="pill">EST. CALORIES <strong id="daily-cal-total">0 kcal</strong></span>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <h3 class="section-title" style="margin-bottom:0;">Food &amp; Water Intake (Multi-Row)</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="pill">FOOD <strong>{{ getTotalCalories() }} kcal</strong></span>
+            <span class="pill water">WATER <strong>{{ getTotalWaterOz() }} oz / {{ getTotalWaterMl() }} ml</strong></span>
+          </div>
         </div>
 
-        <div class="meal-grid" id="meal-grid"></div>
+        <div class="meal-section" ng-repeat="meal in MEALS">
+          <div class="meal-header">
+            <div class="meal-title">
+              <span>{{ meal }}</span>
+              <span class="pill"><strong>{{ getMealCalories(meal) }} kcal</strong></span>
+            </div>
 
+            <!-- Water beside each meal -->
+            <div class="water-inline">
+              <label>Water:</label>
+              <input type="number" step="1" placeholder="Qty" ng-model="currentLog.waterByMeal[meal].amount" ng-change="save()" />
+              <select ng-model="currentLog.waterByMeal[meal].unit" ng-change="save()">
+                <option value="oz">oz</option>
+                <option value="ml">ml</option>
+              </select>
+              <button class="btn btn-sm btn-water" title="Add water" ng-click="addWaterQuick(meal, 8)">+8 {{ currentLog.waterByMeal[meal].unit }}</button>
+              <button class="btn btn-sm btn-ghost" ng-click="addFoodRow(meal)">+ Add Item</button>
+            </div>
+          </div>
+
+          <!-- Multiple food rows per meal -->
+          <div class="food-row" ng-repeat="row in currentLog.meals[meal] track by $index">
+            <select class="food-preset" ng-model="row.preset" ng-options="p.name as p.label for p in COMMON_FOODS" ng-change="applyPreset(row)">
+              <option value="">-- Choose common food --</option>
+            </select>
+            <input type="text" placeholder="Custom food name" ng-model="row.name" ng-change="save()" />
+            <input type="text" placeholder="Weight (g/oz)" ng-model="row.weight" ng-change="save()" />
+            <input type="number" placeholder="kcal" ng-model="row.cal" ng-change="save()" />
+            <button class="btn btn-danger" title="Remove row" ng-click="removeFoodRow(meal, $index)" ng-show="currentLog.meals[meal].length > 1">×</button>
+          </div>
+        </div>
+
+        <!-- Protein Shake -->
         <div class="extras-grid">
           <div class="field">
-            <label for="protein-shake">Protein Shake</label>
-            <select id="protein-shake">
+            <label>Protein Shake</label>
+            <select ng-model="currentLog.shake" ng-change="save()">
               <option value="None">None</option>
               <option value="Whey Protein — 1 Scoop (120 kcal)">Whey Protein — 1 Scoop (~120 kcal)</option>
               <option value="Whey Protein — 2 Scoops (240 kcal)">Whey Protein — 2 Scoops (~240 kcal)</option>
               <option value="Protein Shake with Milk (260 kcal)">Protein Shake with Milk (~260 kcal)</option>
               <option value="Plant Protein — 1 Scoop (130 kcal)">Plant Protein — 1 Scoop (~130 kcal)</option>
             </select>
-          </div>
-          <div class="field">
-            <label for="water-intake">Water Intake (liters)</label>
-            <input type="number" step="0.1" id="water-intake" placeholder="e.g. 3.0" />
           </div>
         </div>
       </div>
@@ -590,60 +609,74 @@
       <div class="card">
         <h3 class="section-title">Quick Notes &amp; Posture Tips</h3>
         <ul class="notes-list">
-          <li><strong>Lyfta Posture Check:</strong> All exercise dropdowns use full, clear names (such as <em>Overhead Press</em> instead of <em>OHP</em>) so you can search and verify proper form in Lyfta.</li>
-          <li><strong>Dumbbell Logging:</strong> Be consistent—either log per-hand weight (e.g., <code>10x10</code>) or combined total (e.g., <code>20x10</code>) every session.</li>
-          <li><strong>Nutrition Estimates:</strong> Enter food weight (g or oz) and estimated calories to track daily intake trends offline.</li>
-          <li><strong>Offline Safety:</strong> Every change saves automatically to your device. Use <strong>Analytics → Export JSON Backup</strong> periodically.</li>
+          <li><strong>Multi-Row Food &amp; Water:</strong> Click <strong>+ Add Item</strong> on any meal to add multiple foods, or pick a preloaded common item to auto-fill estimated calories.</li>
+          <li><strong>Lyfta Posture Check:</strong> Full, clear names (like <em>Overhead Press</em> instead of <em>OHP</em>) make it easy to look up posture in Lyfta.</li>
+          <li><strong>Dumbbell Logging:</strong> Stay consistent—log either per-hand (e.g., <code>10x10</code>) or combined total (e.g., <code>20x10</code>).</li>
+          <li><strong>Offline Safety:</strong> Changes save automatically in your browser. Export Daily, Weekly, or Monthly backups in <strong>Analytics &amp; Export</strong>.</li>
         </ul>
       </div>
     </section>
 
-    <!-- TAB: TIMELINE -->
-    <section id="tab-timeline" class="hidden">
+    <!-- TIMELINE TAB -->
+    <section ng-show="activeTab === 'timeline'">
       <div class="card card-gold">
         <h3 class="section-title">Journey Timeline</h3>
-        <div id="timeline-list"></div>
+        <p style="color:var(--muted);" ng-show="!state.history.length">No completed sessions yet. Log a workout on the Daily Log tab.</p>
+        <div class="timeline-item" ng-repeat="h in state.history track by $index">
+          <div>
+            <strong style="color:var(--gold-light); font-family:var(--font-serif);">{{ h.day }} — {{ h.split }}</strong>
+            <div style="font-size:0.74rem; color:var(--muted); font-family:var(--font-mono);">{{ h.date }}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="pill">BW <strong>{{ h.bw }}</strong></span>
+            <span class="pill">KCAL <strong>{{ h.cal }}</strong></span>
+            <span class="pill water">H2O <strong>{{ h.water }}</strong></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB: ANALYTICS -->
-    <section id="tab-analytics" class="hidden">
+    <!-- ANALYTICS & EXPORT TAB -->
+    <section ng-show="activeTab === 'analytics'">
       <div class="stats-grid" style="margin-bottom:16px;">
         <div class="stat-box">
           <div class="stat-label">Sessions Completed</div>
-          <div class="stat-value" id="stat-sessions">0</div>
+          <div class="stat-value">{{ state.history.length }}</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Latest Body Weight</div>
-          <div class="stat-value" id="stat-bw">—</div>
+          <div class="stat-value">{{ getLatestBW() }}</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Today's Est. Calories</div>
-          <div class="stat-value" id="stat-cal">0</div>
+          <div class="stat-value">{{ getTotalCalories() }}</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Today's Water</div>
-          <div class="stat-value" id="stat-water">0 L</div>
+          <div class="stat-value" style="color:var(--water);">{{ getTotalWaterOz() }} oz</div>
         </div>
       </div>
 
       <div class="card card-gold">
-        <h3 class="section-title">Backup &amp; Restore</h3>
-        <p style="color:var(--muted); font-size:0.88rem; margin-bottom:12px;">
-          All logs are stored locally on your device. Export a JSON backup anytime.
+        <h3 class="section-title">Export Data (Daily / Weekly / Monthly)</h3>
+        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">
+          Download your workout and nutrition logs filtered by timeframe, or restore from a previous backup.
         </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn" onclick="exportData()">Export JSON Backup</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" ng-click="exportRange('daily')">Export Today (Daily)</button>
+          <button class="btn btn-ghost" ng-click="exportRange('weekly')">Export Last 7 Days (Weekly)</button>
+          <button class="btn btn-ghost" ng-click="exportRange('monthly')">Export Last 30 Days (Monthly)</button>
+          <button class="btn btn-ghost" ng-click="exportRange('all')">Export Full Backup</button>
           <label class="btn btn-ghost" style="cursor:pointer;">
             Import JSON
-            <input type="file" accept="application/json" style="display:none;" onchange="importData(event)" />
+            <input type="file" accept="application/json" style="display:none;" onchange="angular.element(this).scope().importFile(this)" />
           </label>
         </div>
       </div>
     </section>
 
-    <!-- TAB: PROTOCOL -->
-    <section id="tab-protocol" class="hidden">
+    <!-- PROTOCOL TAB -->
+    <section ng-show="activeTab === 'protocol'">
       <div class="card card-gold">
         <h3 class="section-title">Weekly Training Protocol</h3>
         <ul class="notes-list">
@@ -664,368 +697,315 @@
         </div>
         <span><strong style="color:var(--gold-light); font-family:var(--font-serif); letter-spacing:0.1em;">FORTIS TEMPLE</strong> · Personal Training Log</span>
       </div>
-      <span>Local-first PWA · Push · Pull · Flex · Lower · Upper · HIIT</span>
+      <span>AngularJS · Local-first PWA · Push · Pull · Flex · Lower · Upper · HIIT</span>
     </footer>
   </div>
 
   <script>
-    const SPLIT = [
-      {
-        id: "mon", day: "Monday", split: "Push", title: "Monday — Push & Core", sub: "Chest, Triceps & Core · Lyfta-Friendly Names",
-        exercises: [
-          { role: "Primary 1 · Warmup", target: "3 × 12–15", options: ["Pec Deck Fly Machine", "Cable Chest Fly", "Dumbbell Chest Fly", "Seated Chest Fly Machine"] },
-          { role: "Primary 2", target: "3–4 × 8–10", options: ["Incline Dumbbell Bench Press", "Incline Barbell Bench Press", "Incline Smith Machine Press", "Incline Chest Press Machine"] },
-          { role: "Primary 3", target: "3 × 8–10", options: ["Flat Barbell Bench Press", "Flat Dumbbell Bench Press", "Flat Smith Machine Press", "Seated Chest Press Machine"] },
-          { role: "Secondary 1", target: "3 × 10–12", options: ["Chest Dips (Bodyweight)", "Assisted Chest Dips Machine", "Weighted Chest Dips", "Decline Dumbbell Press"] },
-          { role: "Secondary 2", target: "3 × 12", options: ["Overhead Cable Triceps Extension", "Overhead Dumbbell Triceps Extension", "EZ-Bar Overhead Triceps Extension"] },
-          { role: "Secondary 3", target: "3 × 12–15", options: ["Cable Rope Triceps Pushdown", "Straight Bar Triceps Pushdown", "V-Bar Triceps Pushdown"] },
-          { role: "Core", target: "3 × 12–15 / 45s", options: ["Hanging Knee Raise", "Cable Crunch", "Plank", "Captain's Chair Leg Raise"] }
-        ]
-      },
-      {
-        id: "tue", day: "Tuesday", split: "Pull", title: "Tuesday — Pull & Posture", sub: "3 Primary · 2 Secondary · 1 Core",
-        exercises: [
-          { role: "Primary 1", target: "3–4 × 8–10", options: ["Lat Pulldown (Wide Grip)", "Pull-Ups (Bodyweight)", "Assisted Pull-Up Machine", "Neutral Grip Lat Pulldown"] },
-          { role: "Primary 2", target: "3 × 10–12", options: ["Seated Cable Row", "Chest Supported Machine Row", "Barbell Bent-Over Row", "One-Arm Dumbbell Row"] },
-          { role: "Primary 3", target: "3 × 10–12", options: ["T-Bar Row Machine", "Close Grip Cable Row", "Incline Dumbbell Row"] },
-          { role: "Secondary 1", target: "3 × 15", options: ["Cable Face Pull", "Rear Delt Fly Machine", "Dumbbell Rear Delt Fly"] },
-          { role: "Secondary 2", target: "3 × 10–12", options: ["Dumbbell Bicep Curl", "Barbell Bicep Curl", "Cable Bicep Curl", "Hammer Curl"] },
-          { role: "Core", target: "3 × 40m / 45s", options: ["Farmer's Carry", "Dead Bug", "Side Plank", "Russian Twist"] }
-        ]
-      },
-      {
-        id: "wed", day: "Wednesday", split: "Flex", title: "Wednesday — Flex, Forearms & Cardio", sub: "Light Recovery Focus · Arms, Forearms, Core & Cardio",
-        exercises: [
-          { role: "Forearms", target: "3 × 15", options: ["Dumbbell Wrist Curl", "Barbell Wrist Curl", "Reverse Barbell Curl", "Cable Wrist Curl"] },
-          { role: "Arms · Light", target: "3 × 12–15", options: ["Dumbbell Hammer Curl", "Cable Hammer Curl", "Concentration Curl"] },
-          { role: "Shoulders · Light", target: "3 × 15", options: ["Dumbbell Lateral Raise", "Cable Lateral Raise", "Machine Lateral Raise"] },
-          { role: "Cardio · Light", target: "20–25 min", options: ["Treadmill Incline Walk", "Elliptical Machine (Light)", "Stationary Bike (Light)", "Stair Stepper (Easy Pace)"] },
-          { role: "Core", target: "3 × 15 / 45s", options: ["Plank", "Cable Crunch", "Bird Dog", "Bicycle Crunch"] }
-        ]
-      },
-      {
-        id: "thu", day: "Thursday", split: "Lower", title: "Thursday — Lower Body", sub: "3 Primary · 2 Secondary (with Calf Raises) · 1 Core",
-        exercises: [
-          { role: "Primary 1", target: "4 × 8–10", options: ["Barbell Back Squat", "Goblet Squat (Dumbbell)", "Smith Machine Squat", "Leg Press Machine"] },
-          { role: "Primary 2", target: "3 × 10–12", options: ["Leg Press Machine", "Hack Squat Machine", "Dumbbell Walking Lunges", "Bulgarian Split Squat"] },
-          { role: "Primary 3", target: "3 × 12", options: ["Seated Leg Curl Machine", "Lying Leg Curl Machine", "Single Leg Curl Machine"] },
-          { role: "Secondary 1", target: "3 × 12–15", options: ["Leg Extension Machine", "Dumbbell Step-Up", "Split Squat (Bodyweight)"] },
-          { role: "Secondary 2 · Calves", target: "4 × 15", options: ["Standing Calf Raise Machine", "Seated Calf Raise Machine", "Leg Press Calf Raise", "Dumbbell Standing Calf Raise"] },
-          { role: "Core", target: "3 × 12–15", options: ["Hanging Leg Raise", "Ab Wheel Rollout", "Cable Crunch", "Plank"] }
-        ]
-      },
-      {
-        id: "fri", day: "Friday", split: "Upper", title: "Friday — Upper Hypertrophy", sub: "3 Primary · 2 Secondary · 1 Core",
-        exercises: [
-          { role: "Primary 1", target: "3 × 10", options: ["Incline Dumbbell Bench Press", "Flat Barbell Bench Press", "Chest Press Machine"] },
-          { role: "Primary 2", target: "3 × 10 / side", options: ["One-Arm Dumbbell Row", "Seated Cable Row", "Lat Pulldown"] },
-          { role: "Primary 3", target: "3 × 10–12", options: ["Dumbbell Overhead Press", "Barbell Overhead Press", "Shoulder Press Machine", "Arnold Press"] },
-          { role: "Secondary 1", target: "3 × 15", options: ["Dumbbell Lateral Raise", "Cable Lateral Raise", "Rear Delt Fly Machine"] },
-          { role: "Secondary 2", target: "3 × 10–12", options: ["EZ-Bar Bicep Curl", "Cable Rope Triceps Pushdown", "Dumbbell Hammer Curl"] },
-          { role: "Core", target: "3 × 45s", options: ["Plank", "Cable Crunch", "Hanging Knee Raise"] }
-        ]
-      },
-      {
-        id: "sat", day: "Saturday", split: "HIIT", title: "Saturday — HIIT & Conditioning", sub: "Intervals, Conditioning & Core",
-        exercises: [
-          { role: "Conditioning 1", target: "8 × 30s on / 60s off", options: ["Treadmill Sprints", "Assault Bike Intervals", "Rowing Machine Intervals", "Elliptical Intervals"] },
-          { role: "Conditioning 2", target: "4 × 30s", options: ["Battle Ropes", "Burpees", "Jumping Jacks"] },
-          { role: "Conditioning 3", target: "4 × 15", options: ["Kettlebell Swings", "Dumbbell Thrusters", "Box Jumps"] },
-          { role: "Core Finisher", target: "3 × 40s", options: ["Mountain Climbers", "Plank", "Russian Twist"] }
-        ]
-      }
-    ];
+    angular.module('fortisApp', [])
+      .controller('MainCtrl', function($scope, $interval) {
+        const STORE_KEY = "fortis_temple_log_v4";
 
-    const MEALS = ["Breakfast", "Lunch", "Snacks", "Dinner"];
-    const SHAKE_CAL = {
-      "None": 0,
-      "Whey Protein — 1 Scoop (120 kcal)": 120,
-      "Whey Protein — 2 Scoops (240 kcal)": 240,
-      "Protein Shake with Milk (260 kcal)": 260,
-      "Plant Protein — 1 Scoop (130 kcal)": 130
-    };
+        $scope.activeTab = 'daily';
+        $scope.justSaved = false;
+        $scope.MEALS = ["Breakfast", "Lunch", "Snacks", "Dinner"];
 
-    const STORE_KEY = "fortis_temple_log_v3";
-    let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
-      unit: "lbs",
-      activeDay: "mon",
-      logs: {},
-      history: []
-    };
-
-    function getDayLog(id) {
-      const today = new Date().toISOString().split("T")[0];
-      if (!state.logs[id]) {
-        state.logs[id] = {
-          date: today,
-          bw: "",
-          items: {},
-          meals: {},
-          shake: "None",
-          water: "",
-          extraName: "",
-          extraTime: "",
-          extraCal: ""
+        $scope.SHAKE_CAL = {
+          "None": 0,
+          "Whey Protein — 1 Scoop (120 kcal)": 120,
+          "Whey Protein — 2 Scoops (240 kcal)": 240,
+          "Protein Shake with Milk (260 kcal)": 260,
+          "Plant Protein — 1 Scoop (130 kcal)": 130
         };
-      }
-      return state.logs[id];
-    }
 
-    function save() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      renderHeaderStats();
-      updateDailyCalTotal();
-    }
+        $scope.COMMON_FOODS = [
+          { name: "Boiled Eggs (2)", weight: "100g", cal: 155, label: "Boiled Eggs (2) — ~155 kcal" },
+          { name: "Oats (Cooked)", weight: "150g", cal: 110, label: "Oats (Cooked) — ~110 kcal" },
+          { name: "Banana (1 medium)", weight: "120g", cal: 105, label: "Banana (1 med) — ~105 kcal" },
+          { name: "Chicken Breast (Grilled)", weight: "150g", cal: 248, label: "Chicken Breast — ~248 kcal" },
+          { name: "White Rice (Cooked)", weight: "150g", cal: 195, label: "White Rice — ~195 kcal" },
+          { name: "Chapati / Roti (2)", weight: "80g", cal: 210, label: "Chapati / Roti (2) — ~210 kcal" },
+          { name: "Paneer", weight: "100g", cal: 265, label: "Paneer — ~265 kcal" },
+          { name: "Greek Yogurt", weight: "170g", cal: 100, label: "Greek Yogurt — ~100 kcal" },
+          { name: "Peanut Butter (1 tbsp)", weight: "16g", cal: 95, label: "Peanut Butter — ~95 kcal" },
+          { name: "Almonds (Handful)", weight: "28g", cal: 165, label: "Almonds — ~165 kcal" },
+          { name: "Mixed Dal / Lentils", weight: "200g", cal: 230, label: "Dal / Lentils — ~230 kcal" },
+          { name: "Idli (2) with Sambar", weight: "180g", cal: 190, label: "Idli (2) + Sambar — ~190 kcal" }
+        ];
 
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        ["daily", "timeline", "analytics", "protocol"].forEach(t => {
-          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-        });
-        if (tab === "timeline") renderTimeline();
-        if (tab === "analytics") renderAnalytics();
-      });
-    });
+        $scope.SPLIT = [
+          {
+            id: "mon", day: "Monday", split: "Push", title: "Monday — Push & Core", sub: "Chest, Triceps & Core · Lyfta-Friendly Names",
+            exercises: [
+              { role: "Primary 1 · Warmup", target: "3 × 12–15", options: ["Pec Deck Fly Machine", "Cable Chest Fly", "Dumbbell Chest Fly", "Seated Chest Fly Machine"] },
+              { role: "Primary 2", target: "3–4 × 8–10", options: ["Incline Dumbbell Bench Press", "Incline Barbell Bench Press", "Incline Smith Machine Press", "Incline Chest Press Machine"] },
+              { role: "Primary 3", target: "3 × 8–10", options: ["Flat Barbell Bench Press", "Flat Dumbbell Bench Press", "Flat Smith Machine Press", "Seated Chest Press Machine"] },
+              { role: "Secondary 1", target: "3 × 10–12", options: ["Chest Dips (Bodyweight)", "Assisted Chest Dips Machine", "Weighted Chest Dips", "Decline Dumbbell Press"] },
+              { role: "Secondary 2", target: "3 × 12", options: ["Overhead Cable Triceps Extension", "Overhead Dumbbell Triceps Extension", "EZ-Bar Overhead Triceps Extension"] },
+              { role: "Secondary 3", target: "3 × 12–15", options: ["Cable Rope Triceps Pushdown", "Straight Bar Triceps Pushdown", "V-Bar Triceps Pushdown"] },
+              { role: "Core", target: "3 × 12–15 / 45s", options: ["Hanging Knee Raise", "Cable Crunch", "Plank", "Captain's Chair Leg Raise"] }
+            ]
+          },
+          {
+            id: "tue", day: "Tuesday", split: "Pull", title: "Tuesday — Pull & Posture", sub: "3 Primary · 2 Secondary · 1 Core",
+            exercises: [
+              { role: "Primary 1", target: "3–4 × 8–10", options: ["Lat Pulldown (Wide Grip)", "Pull-Ups (Bodyweight)", "Assisted Pull-Up Machine", "Neutral Grip Lat Pulldown"] },
+              { role: "Primary 2", target: "3 × 10–12", options: ["Seated Cable Row", "Chest Supported Machine Row", "Barbell Bent-Over Row", "One-Arm Dumbbell Row"] },
+              { role: "Primary 3", target: "3 × 10–12", options: ["T-Bar Row Machine", "Close Grip Cable Row", "Incline Dumbbell Row"] },
+              { role: "Secondary 1", target: "3 × 15", options: ["Cable Face Pull", "Rear Delt Fly Machine", "Dumbbell Rear Delt Fly"] },
+              { role: "Secondary 2", target: "3 × 10–12", options: ["Dumbbell Bicep Curl", "Barbell Bicep Curl", "Cable Bicep Curl", "Hammer Curl"] },
+              { role: "Core", target: "3 × 40m / 45s", options: ["Farmer's Carry", "Dead Bug", "Side Plank", "Russian Twist"] }
+            ]
+          },
+          {
+            id: "wed", day: "Wednesday", split: "Flex", title: "Wednesday — Flex, Forearms & Cardio", sub: "Light Recovery Focus · Arms, Forearms, Core & Cardio",
+            exercises: [
+              { role: "Forearms", target: "3 × 15", options: ["Dumbbell Wrist Curl", "Barbell Wrist Curl", "Reverse Barbell Curl", "Cable Wrist Curl"] },
+              { role: "Arms · Light", target: "3 × 12–15", options: ["Dumbbell Hammer Curl", "Cable Hammer Curl", "Concentration Curl"] },
+              { role: "Shoulders · Light", target: "3 × 15", options: ["Dumbbell Lateral Raise", "Cable Lateral Raise", "Machine Lateral Raise"] },
+              { role: "Cardio · Light", target: "20–25 min", options: ["Treadmill Incline Walk", "Elliptical Machine (Light)", "Stationary Bike (Light)", "Stair Stepper (Easy Pace)"] },
+              { role: "Core", target: "3 × 15 / 45s", options: ["Plank", "Cable Crunch", "Bird Dog", "Bicycle Crunch"] }
+            ]
+          },
+          {
+            id: "thu", day: "Thursday", split: "Lower", title: "Thursday — Lower Body", sub: "3 Primary · 2 Secondary (with Calf Raises) · 1 Core",
+            exercises: [
+              { role: "Primary 1", target: "4 × 8–10", options: ["Barbell Back Squat", "Goblet Squat (Dumbbell)", "Smith Machine Squat", "Leg Press Machine"] },
+              { role: "Primary 2", target: "3 × 10–12", options: ["Leg Press Machine", "Hack Squat Machine", "Dumbbell Walking Lunges", "Bulgarian Split Squat"] },
+              { role: "Primary 3", target: "3 × 12", options: ["Seated Leg Curl Machine", "Lying Leg Curl Machine", "Single Leg Curl Machine"] },
+              { role: "Secondary 1", target: "3 × 12–15", options: ["Leg Extension Machine", "Dumbbell Step-Up", "Split Squat (Bodyweight)"] },
+              { role: "Secondary 2 · Calves", target: "4 × 15", options: ["Standing Calf Raise Machine", "Seated Calf Raise Machine", "Leg Press Calf Raise", "Dumbbell Standing Calf Raise"] },
+              { role: "Core", target: "3 × 12–15", options: ["Hanging Leg Raise", "Ab Wheel Rollout", "Cable Crunch", "Plank"] }
+            ]
+          },
+          {
+            id: "fri", day: "Friday", split: "Upper", title: "Friday — Upper Hypertrophy", sub: "3 Primary · 2 Secondary · 1 Core",
+            exercises: [
+              { role: "Primary 1", target: "3 × 10", options: ["Incline Dumbbell Bench Press", "Flat Barbell Bench Press", "Chest Press Machine"] },
+              { role: "Primary 2", target: "3 × 10 / side", options: ["One-Arm Dumbbell Row", "Seated Cable Row", "Lat Pulldown"] },
+              { role: "Primary 3", target: "3 × 10–12", options: ["Dumbbell Overhead Press", "Barbell Overhead Press", "Shoulder Press Machine", "Arnold Press"] },
+              { role: "Secondary 1", target: "3 × 15", options: ["Dumbbell Lateral Raise", "Cable Lateral Raise", "Rear Delt Fly Machine"] },
+              { role: "Secondary 2", target: "3 × 10–12", options: ["EZ-Bar Bicep Curl", "Cable Rope Triceps Pushdown", "Dumbbell Hammer Curl"] },
+              { role: "Core", target: "3 × 45s", options: ["Plank", "Cable Crunch", "Hanging Knee Raise"] }
+            ]
+          },
+          {
+            id: "sat", day: "Saturday", split: "HIIT", title: "Saturday — HIIT & Conditioning", sub: "Intervals, Conditioning & Core",
+            exercises: [
+              { role: "Conditioning 1", target: "8 × 30s on / 60s off", options: ["Treadmill Sprints", "Assault Bike Intervals", "Rowing Machine Intervals", "Elliptical Intervals"] },
+              { role: "Conditioning 2", target: "4 × 30s", options: ["Battle Ropes", "Burpees", "Jumping Jacks"] },
+              { role: "Conditioning 3", target: "4 × 15", options: ["Kettlebell Swings", "Dumbbell Thrusters", "Box Jumps"] },
+              { role: "Core Finisher", target: "3 × 40s", options: ["Mountain Climbers", "Plank", "Russian Twist"] }
+            ]
+          }
+        ];
 
-    function renderDayStrip() {
-      document.getElementById("day-strip").innerHTML = SPLIT.map(d => `
-        <button class="day-btn ${d.id === state.activeDay ? "active" : ""}" onclick="selectDay('${d.id}')">
-          <span class="day-name">${d.day.slice(0, 3)}</span>
-          <span class="day-split">${d.split}</span>
-        </button>
-      `).join("");
-    }
+        $scope.state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
+          unit: "lbs",
+          activeDay: "mon",
+          logs: {},
+          history: []
+        };
 
-    function selectDay(id) {
-      state.activeDay = id;
-      save();
-      renderDayStrip();
-      renderSession();
-    }
-
-    function renderSession() {
-      const d = SPLIT.find(x => x.id === state.activeDay) || SPLIT[0];
-      const log = getDayLog(d.id);
-      document.getElementById("session-heading").textContent = d.title;
-      document.getElementById("session-sub").textContent = d.sub;
-      document.getElementById("session-date").value = log.date;
-      document.getElementById("body-weight").value = log.bw;
-      document.getElementById("weight-unit").value = state.unit;
-      document.getElementById("protein-shake").value = log.shake || "None";
-      document.getElementById("water-intake").value = log.water || "";
-      document.getElementById("extra-name").value = log.extraName || "";
-      document.getElementById("extra-time").value = log.extraTime || "";
-      document.getElementById("extra-cal").value = log.extraCal || "";
-
-      // Exercises
-      document.getElementById("exercise-list").innerHTML = d.exercises.map((ex, idx) => {
-        const entry = log.items[idx] || { selected: ex.options[0], s1: "", s2: "", s3: "" };
-        const opts = ex.options.map(o => `<option value="${o}" ${entry.selected === o ? "selected" : ""}>${o}</option>`).join("");
-        return `
-          <div class="exercise-row">
-            <div class="ex-info">
-              <span class="ex-role">${ex.role}</span>
-              <select class="ex-select" onchange="updateEx('${d.id}', ${idx}, 'selected', this.value)">${opts}</select>
-              <div class="ex-target">Target: ${ex.target}</div>
-            </div>
-            <div>
-              <span class="ex-col-label">Set 1 (${state.unit}×reps)</span>
-              <input class="ex-input" type="text" placeholder="e.g. 20x10" value="${entry.s1}" onchange="updateEx('${d.id}', ${idx}, 's1', this.value)" />
-            </div>
-            <div>
-              <span class="ex-col-label">Set 2 (${state.unit}×reps)</span>
-              <input class="ex-input" type="text" placeholder="e.g. 20x10" value="${entry.s2}" onchange="updateEx('${d.id}', ${idx}, 's2', this.value)" />
-            </div>
-            <div>
-              <span class="ex-col-label">Set 3 (${state.unit}×reps)</span>
-              <input class="ex-input" type="text" placeholder="e.g. 20x8" value="${entry.s3}" onchange="updateEx('${d.id}', ${idx}, 's3', this.value)" />
-            </div>
-            <button class="btn btn-ghost" style="padding:8px 11px;" onclick="setTimer(90); if(!timerInt) toggleTimer();">90s</button>
-          </div>
-        `;
-      }).join("");
-
-      // Meals
-      document.getElementById("meal-grid").innerHTML = MEALS.map(m => {
-        const mLog = log.meals[m] || { food: "", weight: "", cal: "" };
-        return `
-          <div class="meal-box">
-            <h3>${m}</h3>
-            <div class="meal-row">
-              <input type="text" placeholder="Food item" value="${mLog.food}" oninput="updateMeal('${d.id}', '${m}', 'food', this.value)" />
-              <input type="text" placeholder="Weight (g/oz)" value="${mLog.weight}" oninput="updateMeal('${d.id}', '${m}', 'weight', this.value)" />
-              <input type="number" placeholder="kcal" value="${mLog.cal}" oninput="updateMeal('${d.id}', '${m}', 'cal', this.value)" />
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      updateDailyCalTotal();
-    }
-
-    function updateEx(dayId, idx, field, val) {
-      const log = getDayLog(dayId);
-      if (!log.items[idx]) log.items[idx] = { selected: "", s1: "", s2: "", s3: "" };
-      log.items[idx][field] = val;
-      save();
-    }
-
-    function updateMeal(dayId, meal, field, val) {
-      const log = getDayLog(dayId);
-      if (!log.meals[meal]) log.meals[meal] = { food: "", weight: "", cal: "" };
-      log.meals[meal][field] = val;
-      save();
-    }
-
-    function getDailyCalories(log) {
-      let sum = 0;
-      MEALS.forEach(m => {
-        const c = parseFloat((log.meals[m] && log.meals[m].cal) || 0);
-        if (!isNaN(c)) sum += c;
-      });
-      sum += SHAKE_CAL[log.shake || "None"] || 0;
-      return Math.round(sum);
-    }
-
-    function updateDailyCalTotal() {
-      const total = getDailyCalories(getDayLog(state.activeDay));
-      document.getElementById("daily-cal-total").textContent = `${total} kcal`;
-    }
-
-    document.getElementById("session-date").addEventListener("change", e => { getDayLog(state.activeDay).date = e.target.value; save(); });
-    document.getElementById("body-weight").addEventListener("input", e => { getDayLog(state.activeDay).bw = e.target.value; save(); });
-    document.getElementById("weight-unit").addEventListener("change", e => { state.unit = e.target.value; save(); renderSession(); });
-    document.getElementById("protein-shake").addEventListener("change", e => { getDayLog(state.activeDay).shake = e.target.value; save(); });
-    document.getElementById("water-intake").addEventListener("input", e => { getDayLog(state.activeDay).water = e.target.value; save(); });
-    document.getElementById("extra-name").addEventListener("input", e => { getDayLog(state.activeDay).extraName = e.target.value; save(); });
-    document.getElementById("extra-time").addEventListener("input", e => { getDayLog(state.activeDay).extraTime = e.target.value; save(); });
-    document.getElementById("extra-cal").addEventListener("input", e => { getDayLog(state.activeDay).extraCal = e.target.value; save(); });
-
-    document.getElementById("complete-btn").addEventListener("click", () => {
-      const d = SPLIT.find(x => x.id === state.activeDay);
-      const log = getDayLog(state.activeDay);
-      state.history.unshift({
-        date: log.date,
-        day: d.day,
-        split: d.split,
-        bw: log.bw ? `${log.bw} ${state.unit}` : "—",
-        cal: `${getDailyCalories(log)} kcal`,
-        water: log.water ? `${log.water} L` : "—"
-      });
-      save();
-      const btn = document.getElementById("complete-btn");
-      btn.textContent = "Session Logged";
-      btn.classList.add("btn-done");
-      setTimeout(() => {
-        btn.textContent = "Mark Session Complete";
-        btn.classList.remove("btn-done");
-      }, 1600);
-    });
-
-    function renderHeaderStats() {
-      document.getElementById("hdr-done").textContent = state.history.length;
-    }
-
-    function renderTimeline() {
-      const el = document.getElementById("timeline-list");
-      if (!state.history.length) {
-        el.innerHTML = `<p style="color:var(--muted);">No completed sessions yet.</p>`;
-        return;
-      }
-      el.innerHTML = state.history.map(h => `
-        <div class="timeline-item">
-          <div>
-            <strong style="color:var(--gold-light); font-family:var(--font-serif);">${h.day} — ${h.split}</strong>
-            <div style="font-size:0.76rem; color:var(--muted); font-family:var(--font-mono);">${h.date}</div>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <span class="pill">BW <strong>${h.bw}</strong></span>
-            <span class="pill">KCAL <strong>${h.cal || "—"}</strong></span>
-            <span class="pill">H2O <strong>${h.water || "—"}</strong></span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderAnalytics() {
-      const log = getDayLog(state.activeDay);
-      document.getElementById("stat-sessions").textContent = state.history.length;
-      const latest = state.history.find(h => h.bw && h.bw !== "—");
-      document.getElementById("stat-bw").textContent = latest ? latest.bw : "—";
-      document.getElementById("stat-cal").textContent = `${getDailyCalories(log)}`;
-      document.getElementById("stat-water").textContent = log.water ? `${log.water} L` : "0 L";
-    }
-
-    function exportData() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "fortis-temple-backup.json";
-      a.click();
-    }
-
-    function importData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          state = JSON.parse(reader.result);
-          save();
-          renderDayStrip();
-          renderSession();
-          renderAnalytics();
-          alert("Backup restored.");
-        } catch {
-          alert("Invalid JSON file.");
+        function ensureDayLog(id) {
+          const split = $scope.SPLIT.find(s => s.id === id) || $scope.SPLIT[0];
+          const today = new Date().toISOString().split("T")[0];
+          if (!$scope.state.logs[id]) {
+            $scope.state.logs[id] = {
+              date: today, bw: "", items: [], meals: {}, waterByMeal: {}, shake: "None",
+              extraName: "", extraTime: "", extraCal: ""
+            };
+          }
+          const log = $scope.state.logs[id];
+          split.exercises.forEach((ex, i) => {
+            if (!log.items[i]) log.items[i] = { selected: ex.options[0], s1: "", s2: "", s3: "" };
+          });
+          $scope.MEALS.forEach(m => {
+            if (!Array.isArray(log.meals[m]) || log.meals[m].length === 0) {
+              log.meals[m] = [{ preset: "", name: "", weight: "", cal: "" }];
+            }
+            if (!log.waterByMeal[m]) {
+              log.waterByMeal[m] = { amount: 0, unit: "oz" };
+            }
+          });
+          return log;
         }
-      };
-      reader.readAsText(file);
-    }
 
-    // Rest Timer
-    let timerSec = 90;
-    let timerInt = null;
-    function updateTimerDisplay() {
-      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
-      const s = String(timerSec % 60).padStart(2, "0");
-      document.getElementById("timer-display").textContent = `${m}:${s}`;
-    }
-    function setTimer(sec) { timerSec = sec; updateTimerDisplay(); }
-    function toggleTimer() {
-      const btn = document.getElementById("timer-toggle");
-      if (timerInt) { clearInterval(timerInt); timerInt = null; btn.textContent = "Start"; return; }
-      btn.textContent = "Pause";
-      timerInt = setInterval(() => {
-        if (timerSec > 0) { timerSec--; updateTimerDisplay(); }
-        else {
-          clearInterval(timerInt); timerInt = null; btn.textContent = "Start";
-          try {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = ctx.createOscillator();
-            osc.frequency.value = 660;
-            osc.connect(ctx.destination);
-            osc.start();
-            setTimeout(() => osc.stop(), 220);
-          } catch {}
-        }
-      }, 1000);
-    }
-    function resetTimer() {
-      if (timerInt) { clearInterval(timerInt); timerInt = null; }
-      document.getElementById("timer-toggle").textContent = "Start";
-      timerSec = 90;
-      updateTimerDisplay();
-    }
+        $scope.selectDay = function(id) {
+          $scope.state.activeDay = id;
+          $scope.currentSplit = $scope.SPLIT.find(s => s.id === id) || $scope.SPLIT[0];
+          $scope.currentLog = ensureDayLog(id);
+          $scope.save();
+        };
 
-    // Init
-    renderDayStrip();
-    renderSession();
-    renderHeaderStats();
+        $scope.save = function() {
+          localStorage.setItem(STORE_KEY, JSON.stringify($scope.state));
+        };
+
+        $scope.addFoodRow = function(meal) {
+          $scope.currentLog.meals[meal].push({ preset: "", name: "", weight: "", cal: "" });
+          $scope.save();
+        };
+
+        $scope.removeFoodRow = function(meal, idx) {
+          if ($scope.currentLog.meals[meal].length > 1) {
+            $scope.currentLog.meals[meal].splice(idx, 1);
+            $scope.save();
+          }
+        };
+
+        $scope.applyPreset = function(row) {
+          const found = $scope.COMMON_FOODS.find(f => f.name === row.preset);
+          if (found) {
+            row.name = found.name;
+            row.weight = found.weight;
+            row.cal = found.cal;
+            $scope.save();
+          }
+        };
+
+        $scope.addWaterQuick = function(meal, qty) {
+          const w = $scope.currentLog.waterByMeal[meal];
+          w.amount = (parseFloat(w.amount) || 0) + qty;
+          $scope.save();
+        };
+
+        $scope.getMealCalories = function(meal) {
+          return ($scope.currentLog.meals[meal] || []).reduce((sum, r) => sum + (parseFloat(r.cal) || 0), 0);
+        };
+
+        $scope.getTotalCalories = function() {
+          let total = $scope.MEALS.reduce((sum, m) => sum + $scope.getMealCalories(m), 0);
+          total += $scope.SHAKE_CAL[$scope.currentLog.shake || "None"] || 0;
+          return Math.round(total);
+        };
+
+        $scope.getTotalWaterOz = function() {
+          let oz = 0;
+          $scope.MEALS.forEach(m => {
+            const w = $scope.currentLog.waterByMeal[m];
+            const amt = parseFloat(w && w.amount) || 0;
+            oz += (w && w.unit === 'ml') ? (amt / 29.5735) : amt;
+          });
+          return Math.round(oz * 10) / 10;
+        };
+
+        $scope.getTotalWaterMl = function() {
+          return Math.round($scope.getTotalWaterOz() * 29.5735);
+        };
+
+        $scope.getLatestBW = function() {
+          const hit = $scope.state.history.find(h => h.bw && h.bw !== "—");
+          return hit ? hit.bw : "—";
+        };
+
+        $scope.markComplete = function() {
+          $scope.state.history.unshift({
+            date: $scope.currentLog.date || new Date().toISOString().split("T")[0],
+            day: $scope.currentSplit.day,
+            split: $scope.currentSplit.split,
+            bw: $scope.currentLog.bw ? ($scope.currentLog.bw + " " + $scope.state.unit) : "—",
+            cal: $scope.getTotalCalories() + " kcal",
+            water: $scope.getTotalWaterOz() + " oz (" + $scope.getTotalWaterMl() + " ml)",
+            snapshot: angular.copy($scope.currentLog)
+          });
+          $scope.save();
+          $scope.justSaved = true;
+          $interval(() => { $scope.justSaved = false; }, 1600, 1);
+        };
+
+        // Export Daily / Weekly / Monthly / All
+        $scope.exportRange = function(range) {
+          const now = new Date();
+          const todayStr = now.toISOString().split("T")[0];
+          let filtered = $scope.state.history;
+          if (range === 'daily') {
+            filtered = $scope.state.history.filter(h => h.date === todayStr);
+          } else if (range === 'weekly') {
+            const cut = new Date(now.getTime() - 7 * 86400000).toISOString().split("T")[0];
+            filtered = $scope.state.history.filter(h => h.date >= cut);
+          } else if (range === 'monthly') {
+            const cut = new Date(now.getTime() - 30 * 86400000).toISOString().split("T")[0];
+            filtered = $scope.state.history.filter(h => h.date >= cut);
+          }
+          const payload = range === 'all' ? $scope.state : { range, exportedAt: todayStr, entries: filtered };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `fortis-temple-${range}-${todayStr}.json`;
+          a.click();
+        };
+
+        $scope.importFile = function(input) {
+          const file = input.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function() {
+            $scope.$apply(function() {
+              try {
+                const parsed = JSON.parse(reader.result);
+                if (parsed.logs && parsed.history) {
+                  $scope.state = parsed;
+                  $scope.selectDay($scope.state.activeDay || 'mon');
+                  alert("Full backup restored.");
+                } else {
+                  alert("Please select a Full Backup JSON file.");
+                }
+              } catch (e) {
+                alert("Invalid JSON file.");
+              }
+            });
+          };
+          reader.readAsText(file);
+        };
+
+        // Rest Timer
+        $scope.timerSec = 90;
+        $scope.timerRunning = false;
+        let timerPromise = null;
+        $scope.formatTimer = function() {
+          const m = String(Math.floor($scope.timerSec / 60)).padStart(2, "0");
+          const s = String($scope.timerSec % 60).padStart(2, "0");
+          return m + ":" + s;
+        };
+        $scope.setTimer = function(sec) { $scope.timerSec = sec; };
+        $scope.startQuickRest = function(sec) {
+          $scope.timerSec = sec;
+          if (!$scope.timerRunning) $scope.toggleTimer();
+        };
+        $scope.toggleTimer = function() {
+          if ($scope.timerRunning) {
+            $interval.cancel(timerPromise);
+            $scope.timerRunning = false;
+            return;
+          }
+          $scope.timerRunning = true;
+          timerPromise = $interval(() => {
+            if ($scope.timerSec > 0) $scope.timerSec--;
+            else {
+              $interval.cancel(timerPromise);
+              $scope.timerRunning = false;
+              try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                osc.frequency.value = 660;
+                osc.connect(ctx.destination);
+                osc.start();
+                setTimeout(() => osc.stop(), 220);
+              } catch (e) {}
+            }
+          }, 1000);
+        };
+        $scope.resetTimer = function() {
+          if (timerPromise) $interval.cancel(timerPromise);
+          $scope.timerRunning = false;
+          $scope.timerSec = 90;
+        };
+
+        // Init
+        $scope.selectDay($scope.state.activeDay || 'mon');
+      });
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
