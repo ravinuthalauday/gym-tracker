@@ -15,9 +15,9 @@
   <!-- Browser Tab Favicon -->
   <link rel="icon" type="image/jpeg" href="./fortis-temple.jpeg" />
 
-  <!-- Link Share Preview (iMessage / WhatsApp / Social) -->
+  <!-- Link Share Preview -->
   <meta property="og:title" content="FORTIS TEMPLE — Personal Training Log" />
-  <meta property="og:description" content="Offline-first personal training log for Push, Pull, Flex, Lower, Upper, and HIIT." />
+  <meta property="og:description" content="Offline-first personal training and daily nutrition log for Push, Pull, Flex, Lower, Upper, and HIIT." />
   <meta property="og:url" content="https://ravinuthalauday.github.io/gym-tracker/" />
   <meta property="og:image" content="https://ravinuthalauday.github.io/gym-tracker/fortis-temple.jpeg" />
   <meta property="og:type" content="website" />
@@ -26,10 +26,9 @@
   <style>
     :root {
       --bg: #07080b;
-      --surface: rgba(16, 18, 24, 0.88);
+      --surface: rgba(16, 18, 24, 0.9);
       --surface-solid: #11131a;
-      --surface-hover: #171a24;
-      --border: rgba(212, 175, 55, 0.22);
+      --border: rgba(212, 175, 55, 0.24);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --gold: #d4af37;
       --gold-light: #f0d479;
@@ -37,7 +36,6 @@
       --text: #f3f1eb;
       --muted: #9a968b;
       --success: #2ea072;
-      --danger: #d95f5f;
       --radius: 14px;
       --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
@@ -54,7 +52,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fixed centered background watermark */
     .watermark {
       position: fixed;
       inset: 0;
@@ -74,125 +71,104 @@
       border-radius: 50%;
     }
     .watermark img {
-      width: clamp(340px, 60vw, 620px);
-      height: clamp(340px, 60vw, 620px);
+      width: clamp(320px, 58vw, 600px);
+      height: clamp(320px, 58vw, 600px);
       object-fit: contain;
-      opacity: 0.08;
-      filter: contrast(1.05);
+      opacity: 0.07;
     }
 
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 18px 80px;
+      padding: 0 16px 80px;
     }
 
-    /* Top Header */
     header.top-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(7, 8, 11, 0.86);
+      background: rgba(7, 8, 11, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      margin: 0 -18px 24px;
-      padding: 14px 22px;
+      margin: 0 -16px 20px;
+      padding: 12px 20px;
     }
     .top-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
+    .brand { display: flex; align-items: center; gap: 16px; }
     .logo-frame {
-      width: 108px;
-      height: 108px;
-      border-radius: 16px;
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
       border: 1px solid rgba(212, 175, 55, 0.45);
       background: #000;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.12) inset;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55);
       overflow: hidden;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .logo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-copy h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--gold-light);
       line-height: 1.1;
     }
     .brand-copy p {
-      margin-top: 6px;
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
+      margin-top: 5px;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    .status-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .status-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
       background: var(--surface-solid);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
     }
     .pill strong { color: var(--gold-light); font-weight: 600; }
 
-    /* Navigation Tabs */
     nav.tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 22px;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border-subtle);
     }
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 10px 10px 0 0;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
     }
-    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
     .tab-btn.active {
       color: var(--gold-light);
       background: var(--gold-dim);
@@ -200,32 +176,29 @@
       border-bottom-color: transparent;
     }
 
-    /* Day Selector */
     .day-strip {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .day-btn {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 10px 6px;
       text-align: center;
       cursor: pointer;
       color: var(--muted);
-      transition: all 0.18s ease;
     }
-    .day-btn:hover { border-color: var(--border); color: var(--text); }
     .day-btn.active {
       border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(212, 175, 55, 0.16), rgba(16, 18, 24, 0.92));
+      background: linear-gradient(180deg, rgba(212,175,55,0.18), rgba(16,18,24,0.95));
       color: var(--text);
     }
     .day-btn .day-name {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
@@ -235,55 +208,54 @@
       display: block;
       margin-top: 2px;
       font-family: var(--font-serif);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
     }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
       backdrop-filter: blur(12px);
     }
     .card-gold { border-color: var(--border); }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
 
-    /* Session Meta Header */
     .session-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .session-title h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-      color: var(--text);
-      letter-spacing: 0.02em;
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
     }
     .session-title .meta-sub {
-      margin-top: 4px;
+      margin-top: 3px;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--gold-light);
     }
 
     .session-controls {
       display: flex;
       align-items: flex-end;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
     .field label {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
@@ -294,37 +266,31 @@
       border: 1px solid var(--border-subtle);
       border-radius: 9px;
       color: var(--text);
-      padding: 9px 11px;
-      font-size: 0.88rem;
+      padding: 8px 10px;
+      font-size: 0.85rem;
       font-family: var(--font-mono);
       outline: none;
-      transition: border-color 0.18s;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-    }
-    input[type="number"] { width: 112px; }
-    select { width: 82px; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    input[type="number"] { width: 104px; }
+    select { min-width: 78px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 6px;
+      padding: 9px 15px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--gold);
       color: #0b0c0f;
       font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.09em;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.12s, opacity 0.15s;
     }
-    .btn:hover { opacity: 0.92; }
-    .btn:active { transform: scale(0.98); }
     .btn-ghost {
       background: transparent;
       color: var(--gold-light);
@@ -333,151 +299,167 @@
     .btn-done {
       background: var(--success);
       border-color: var(--success);
-      color: #06130e;
+      color: #05140e;
     }
 
-    /* Exercise Table */
-    .exercise-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    /* Exercise Rows */
+    .exercise-list { display: flex; flex-direction: column; gap: 12px; }
     .exercise-row {
       background: #0c0e14;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 14px;
       display: grid;
-      grid-template-columns: 1.5fr repeat(3, 1fr) auto;
-      gap: 12px;
-      align-items: center;
+      grid-template-columns: 1.6fr repeat(3, 1fr) auto;
+      gap: 10px;
+      align-items: end;
     }
-    .ex-name { font-weight: 600; font-size: 0.95rem; }
-    .ex-target {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 2px;
+    .ex-role {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      margin-bottom: 5px;
     }
-    .ex-input {
-      width: 100% !important;
-      padding: 7px 9px;
-      font-size: 0.82rem;
-    }
+    .ex-select { width: 100%; font-family: var(--font-sans); font-size: 0.86rem; }
+    .ex-target { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
     .ex-col-label {
       display: block;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
+    }
+    .ex-input { width: 100% !important; padding: 7px 8px; font-size: 0.8rem; }
+
+    /* Nutrition Grid */
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .meal-box {
+      background: #0c0e14;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .meal-box h3 {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--gold-light);
+    }
+    .meal-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 6px;
+    }
+    .meal-row input { width: 100%; padding: 6px 8px; font-size: 0.78rem; }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    /* Rest Timer */
+    /* Timer */
     .timer-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .timer-display {
       font-family: var(--font-mono);
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--gold-light);
     }
 
-    /* Stats Grid */
+    /* Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
     }
     .stat-box {
       background: #0c0e14;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
     }
-    .stat-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .stat-value {
-      margin-top: 6px;
-      font-family: var(--font-mono);
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .stat-value { margin-top: 5px; font-family: var(--font-mono); font-size: 1.55rem; font-weight: 700; color: var(--gold-light); }
 
-    /* Timeline */
     .timeline-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
     }
     .timeline-item:last-child { border-bottom: none; }
 
-    /* Footer */
+    .notes-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .notes-list strong { color: var(--gold-light); }
+
     footer {
-      margin-top: 40px;
-      padding-top: 22px;
+      margin-top: 32px;
+      padding-top: 18px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .footer-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #000;
-      overflow: hidden;
-    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-logo { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); overflow: hidden; background: #000; }
     .footer-logo img { width: 100%; height: 100%; object-fit: cover; }
 
     .hidden { display: none !important; }
 
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .day-strip { grid-template-columns: repeat(3, 1fr); }
       .exercise-row { grid-template-columns: 1fr 1fr; }
       .exercise-row .ex-info { grid-column: 1 / -1; }
-      .logo-frame { width: 84px; height: 84px; }
+      .logo-frame { width: 78px; height: 78px; }
     }
     @media (max-width: 520px) {
-      .logo-frame { width: 72px; height: 72px; }
+      .logo-frame { width: 68px; height: 68px; }
       .session-controls { width: 100%; }
-      .field { flex: 1 1 110px; }
+      .field { flex: 1 1 100px; }
       input[type="number"], select { width: 100%; }
       .btn { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <!-- Fixed Background Watermark -->
   <div class="watermark" aria-hidden="true">
     <img src="./fortis-temple.jpeg" alt="" />
   </div>
 
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="top-bar">
       <div class="top-inner">
         <div class="brand">
@@ -497,24 +479,22 @@
       </div>
     </header>
 
-    <!-- Navigation -->
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="training">Training</button>
+      <button class="tab-btn active" data-tab="daily">Daily Log (Workout + Food)</button>
       <button class="tab-btn" data-tab="timeline">Timeline</button>
-      <button class="tab-btn" data-tab="archive">Archive</button>
       <button class="tab-btn" data-tab="analytics">Analytics</button>
       <button class="tab-btn" data-tab="protocol">Protocol</button>
     </nav>
 
-    <!-- TAB: TRAINING -->
-    <section id="tab-training">
+    <!-- TAB: DAILY LOG (WORKOUT + FOOD ON SAME PAGE) -->
+    <section id="tab-daily">
       <div class="day-strip" id="day-strip"></div>
 
       <div class="card card-gold">
         <div class="session-header">
           <div class="session-title">
             <h2 id="session-heading">Monday — Push & Core</h2>
-            <div class="meta-sub" id="session-sub">Week 1 · 40–45 min</div>
+            <div class="meta-sub" id="session-sub">3 Primary · 2 Secondary · 1 Core · Lyfta-Friendly Names</div>
           </div>
           <div class="session-controls">
             <div class="field">
@@ -537,6 +517,7 @@
         </div>
       </div>
 
+      <!-- REST TIMER -->
       <div class="card">
         <div class="timer-bar">
           <div>
@@ -553,37 +534,81 @@
         </div>
       </div>
 
+      <!-- WORKOUT LOG -->
       <div class="card">
+        <h3 class="section-title">Workout Log</h3>
         <div class="exercise-list" id="exercise-list"></div>
+      </div>
+
+      <!-- ADDITIONAL WORKOUT -->
+      <div class="card">
+        <h3 class="section-title">Additional Workout (Optional)</h3>
+        <div class="extras-grid">
+          <div class="field">
+            <label for="extra-name">Activity</label>
+            <input type="text" id="extra-name" placeholder="e.g. Incline Treadmill Walk" />
+          </div>
+          <div class="field">
+            <label for="extra-time">Time (min)</label>
+            <input type="number" id="extra-time" placeholder="e.g. 20" />
+          </div>
+          <div class="field">
+            <label for="extra-cal">Calories Burnt (est.)</label>
+            <input type="number" id="extra-cal" placeholder="e.g. 150" />
+          </div>
+        </div>
+      </div>
+
+      <!-- NUTRITION & DAILY INTAKE (SAME PAGE) -->
+      <div class="card card-gold">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <h3 class="section-title" style="margin-bottom:0;">Food, Protein &amp; Water Intake</h3>
+          <span class="pill">EST. CALORIES <strong id="daily-cal-total">0 kcal</strong></span>
+        </div>
+
+        <div class="meal-grid" id="meal-grid"></div>
+
+        <div class="extras-grid">
+          <div class="field">
+            <label for="protein-shake">Protein Shake</label>
+            <select id="protein-shake">
+              <option value="None">None</option>
+              <option value="Whey Protein — 1 Scoop (120 kcal)">Whey Protein — 1 Scoop (~120 kcal)</option>
+              <option value="Whey Protein — 2 Scoops (240 kcal)">Whey Protein — 2 Scoops (~240 kcal)</option>
+              <option value="Protein Shake with Milk (260 kcal)">Protein Shake with Milk (~260 kcal)</option>
+              <option value="Plant Protein — 1 Scoop (130 kcal)">Plant Protein — 1 Scoop (~130 kcal)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="water-intake">Water Intake (liters)</label>
+            <input type="number" step="0.1" id="water-intake" placeholder="e.g. 3.0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTES AT THE END -->
+      <div class="card">
+        <h3 class="section-title">Quick Notes &amp; Posture Tips</h3>
+        <ul class="notes-list">
+          <li><strong>Lyfta Posture Check:</strong> All exercise dropdowns use full, clear names (such as <em>Overhead Press</em> instead of <em>OHP</em>) so you can search and verify proper form in Lyfta.</li>
+          <li><strong>Dumbbell Logging:</strong> Be consistent—either log per-hand weight (e.g., <code>10x10</code>) or combined total (e.g., <code>20x10</code>) every session.</li>
+          <li><strong>Nutrition Estimates:</strong> Enter food weight (g or oz) and estimated calories to track daily intake trends offline.</li>
+          <li><strong>Offline Safety:</strong> Every change saves automatically to your device. Use <strong>Analytics → Export JSON Backup</strong> periodically.</li>
+        </ul>
       </div>
     </section>
 
     <!-- TAB: TIMELINE -->
     <section id="tab-timeline" class="hidden">
       <div class="card card-gold">
-        <h2 style="font-family:var(--font-serif); margin-bottom:12px;">Journey Timeline</h2>
+        <h3 class="section-title">Journey Timeline</h3>
         <div id="timeline-list"></div>
-      </div>
-    </section>
-
-    <!-- TAB: ARCHIVE -->
-    <section id="tab-archive" class="hidden">
-      <div class="card card-gold">
-        <h2 style="font-family:var(--font-serif); margin-bottom:10px;">Photos &amp; Compare</h2>
-        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">
-          Store progress check-in notes locally in your browser.
-        </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-          <input type="text" id="note-input" placeholder="e.g. Week 4 — Front pose, feeling leaner" style="flex:1; min-width:220px;" />
-          <button class="btn" onclick="addArchiveNote()">Save Entry</button>
-        </div>
-        <div id="archive-list"></div>
       </div>
     </section>
 
     <!-- TAB: ANALYTICS -->
     <section id="tab-analytics" class="hidden">
-      <div class="stats-grid" style="margin-bottom:18px;">
+      <div class="stats-grid" style="margin-bottom:16px;">
         <div class="stat-box">
           <div class="stat-label">Sessions Completed</div>
           <div class="stat-value" id="stat-sessions">0</div>
@@ -593,13 +618,18 @@
           <div class="stat-value" id="stat-bw">—</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Active Unit</div>
-          <div class="stat-value" id="stat-unit">lbs</div>
+          <div class="stat-label">Today's Est. Calories</div>
+          <div class="stat-value" id="stat-cal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Today's Water</div>
+          <div class="stat-value" id="stat-water">0 L</div>
         </div>
       </div>
+
       <div class="card card-gold">
-        <h2 style="font-family:var(--font-serif); margin-bottom:10px;">Backup &amp; Restore</h2>
-        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">
+        <h3 class="section-title">Backup &amp; Restore</h3>
+        <p style="color:var(--muted); font-size:0.88rem; margin-bottom:12px;">
           All logs are stored locally on your device. Export a JSON backup anytime.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -615,17 +645,14 @@
     <!-- TAB: PROTOCOL -->
     <section id="tab-protocol" class="hidden">
       <div class="card card-gold">
-        <h2 style="font-family:var(--font-serif); margin-bottom:12px;">Weekly Training Protocol</h2>
-        <p style="color:var(--muted); margin-bottom:14px;">
-          Six structured days built for progressive overload, recovery, and conditioning:
-        </p>
-        <ul style="list-style:none; display:grid; gap:10px; color:var(--text);">
-          <li><strong style="color:var(--gold-light);">Monday — Push:</strong> Chest, shoulders, triceps, and core stability.</li>
-          <li><strong style="color:var(--gold-light);">Tuesday — Pull:</strong> Back thickness, posture, rear delts, and biceps.</li>
-          <li><strong style="color:var(--gold-light);">Wednesday — Flex:</strong> Arms, core, mobility, and light active recovery.</li>
-          <li><strong style="color:var(--gold-light);">Thursday — Lower:</strong> Squats, hinges, lunges, calves, and lower-body strength.</li>
-          <li><strong style="color:var(--gold-light);">Friday — Upper:</strong> Upper-body hypertrophy and balanced pressing/pulling.</li>
-          <li><strong style="color:var(--gold-light);">Saturday — HIIT:</strong> Conditioning intervals, sled/bike/run, and core finisher.</li>
+        <h3 class="section-title">Weekly Training Protocol</h3>
+        <ul class="notes-list">
+          <li><strong>Monday — Push:</strong> Pec Deck Fly, Incline Dumbbell Press, Flat Bench Press, Chest Dips, Overhead Cable Extensions, Rope Pushdown, and Core.</li>
+          <li><strong>Tuesday — Pull:</strong> Back thickness, posture, rear delts, biceps, and core.</li>
+          <li><strong>Wednesday — Flex:</strong> Forearms, light arms, core, and light Treadmill or Elliptical cardio.</li>
+          <li><strong>Thursday — Lower:</strong> Squats, leg presses/lunges, hamstrings, Calf Raises (in place of deadlift), and core.</li>
+          <li><strong>Friday — Upper:</strong> Upper-body hypertrophy across chest, back, shoulders, arms, and core.</li>
+          <li><strong>Saturday — HIIT:</strong> Conditioning intervals, metabolic work, and core finisher.</li>
         </ul>
       </div>
     </section>
@@ -644,79 +671,110 @@
   <script>
     const SPLIT = [
       {
-        id: "mon", day: "Monday", split: "Push", title: "Monday — Push & Core", sub: "Week 1 · 40–45 min",
+        id: "mon", day: "Monday", split: "Push", title: "Monday — Push & Core", sub: "Chest, Triceps & Core · Lyfta-Friendly Names",
         exercises: [
-          { name: "Barbell / Dumbbell Bench Press", target: "3–4 × 8–10" },
-          { name: "Overhead Shoulder Press", target: "3 × 8–12" },
-          { name: "Incline Dumbbell Fly / Press", target: "3 × 10–12" },
-          { name: "Cable Triceps Pushdown", target: "3 × 12–15" },
-          { name: "Hanging Knee Raise / Plank", target: "3 × 45s" }
+          { role: "Primary 1 · Warmup", target: "3 × 12–15", options: ["Pec Deck Fly Machine", "Cable Chest Fly", "Dumbbell Chest Fly", "Seated Chest Fly Machine"] },
+          { role: "Primary 2", target: "3–4 × 8–10", options: ["Incline Dumbbell Bench Press", "Incline Barbell Bench Press", "Incline Smith Machine Press", "Incline Chest Press Machine"] },
+          { role: "Primary 3", target: "3 × 8–10", options: ["Flat Barbell Bench Press", "Flat Dumbbell Bench Press", "Flat Smith Machine Press", "Seated Chest Press Machine"] },
+          { role: "Secondary 1", target: "3 × 10–12", options: ["Chest Dips (Bodyweight)", "Assisted Chest Dips Machine", "Weighted Chest Dips", "Decline Dumbbell Press"] },
+          { role: "Secondary 2", target: "3 × 12", options: ["Overhead Cable Triceps Extension", "Overhead Dumbbell Triceps Extension", "EZ-Bar Overhead Triceps Extension"] },
+          { role: "Secondary 3", target: "3 × 12–15", options: ["Cable Rope Triceps Pushdown", "Straight Bar Triceps Pushdown", "V-Bar Triceps Pushdown"] },
+          { role: "Core", target: "3 × 12–15 / 45s", options: ["Hanging Knee Raise", "Cable Crunch", "Plank", "Captain's Chair Leg Raise"] }
         ]
       },
       {
-        id: "tue", day: "Tuesday", split: "Pull", title: "Tuesday — Pull & Posture", sub: "Week 1 · 40–45 min",
+        id: "tue", day: "Tuesday", split: "Pull", title: "Tuesday — Pull & Posture", sub: "3 Primary · 2 Secondary · 1 Core",
         exercises: [
-          { name: "Pull-Ups / Lat Pulldown", target: "3–4 × 8–10" },
-          { name: "Seated Cable Row", target: "3 × 10–12" },
-          { name: "Face Pulls", target: "3 × 15" },
-          { name: "Dumbbell Bicep Curl", target: "3 × 10–12" },
-          { name: "Farmer's Carry", target: "3 × 40m" }
+          { role: "Primary 1", target: "3–4 × 8–10", options: ["Lat Pulldown (Wide Grip)", "Pull-Ups (Bodyweight)", "Assisted Pull-Up Machine", "Neutral Grip Lat Pulldown"] },
+          { role: "Primary 2", target: "3 × 10–12", options: ["Seated Cable Row", "Chest Supported Machine Row", "Barbell Bent-Over Row", "One-Arm Dumbbell Row"] },
+          { role: "Primary 3", target: "3 × 10–12", options: ["T-Bar Row Machine", "Close Grip Cable Row", "Incline Dumbbell Row"] },
+          { role: "Secondary 1", target: "3 × 15", options: ["Cable Face Pull", "Rear Delt Fly Machine", "Dumbbell Rear Delt Fly"] },
+          { role: "Secondary 2", target: "3 × 10–12", options: ["Dumbbell Bicep Curl", "Barbell Bicep Curl", "Cable Bicep Curl", "Hammer Curl"] },
+          { role: "Core", target: "3 × 40m / 45s", options: ["Farmer's Carry", "Dead Bug", "Side Plank", "Russian Twist"] }
         ]
       },
       {
-        id: "wed", day: "Wednesday", split: "Flex", title: "Wednesday — Flex & Core", sub: "Week 1 · 35–40 min",
+        id: "wed", day: "Wednesday", split: "Flex", title: "Wednesday — Flex, Forearms & Cardio", sub: "Light Recovery Focus · Arms, Forearms, Core & Cardio",
         exercises: [
-          { name: "Hammer Curls", target: "3 × 12" },
-          { name: "Overhead Triceps Extension", target: "3 × 12" },
-          { name: "Lateral Raises", target: "3 × 15" },
-          { name: "Cable Crunch / Dead Bug", target: "3 × 12–15" },
-          { name: "Hip & Thoracic Mobility Flow", target: "10 min" }
+          { role: "Forearms", target: "3 × 15", options: ["Dumbbell Wrist Curl", "Barbell Wrist Curl", "Reverse Barbell Curl", "Cable Wrist Curl"] },
+          { role: "Arms · Light", target: "3 × 12–15", options: ["Dumbbell Hammer Curl", "Cable Hammer Curl", "Concentration Curl"] },
+          { role: "Shoulders · Light", target: "3 × 15", options: ["Dumbbell Lateral Raise", "Cable Lateral Raise", "Machine Lateral Raise"] },
+          { role: "Cardio · Light", target: "20–25 min", options: ["Treadmill Incline Walk", "Elliptical Machine (Light)", "Stationary Bike (Light)", "Stair Stepper (Easy Pace)"] },
+          { role: "Core", target: "3 × 15 / 45s", options: ["Plank", "Cable Crunch", "Bird Dog", "Bicycle Crunch"] }
         ]
       },
       {
-        id: "thu", day: "Thursday", split: "Lower", title: "Thursday — Lower", sub: "Week 1 · 45–50 min",
+        id: "thu", day: "Thursday", split: "Lower", title: "Thursday — Lower Body", sub: "3 Primary · 2 Secondary (with Calf Raises) · 1 Core",
         exercises: [
-          { name: "Back Squat / Goblet Squat", target: "4 × 8–10" },
-          { name: "Romanian Deadlift", target: "3 × 10" },
-          { name: "Walking Lunges", target: "3 × 12 / leg" },
-          { name: "Leg Curl Machine", target: "3 × 12–15" },
-          { name: "Standing Calf Raises", target: "4 × 15" }
+          { role: "Primary 1", target: "4 × 8–10", options: ["Barbell Back Squat", "Goblet Squat (Dumbbell)", "Smith Machine Squat", "Leg Press Machine"] },
+          { role: "Primary 2", target: "3 × 10–12", options: ["Leg Press Machine", "Hack Squat Machine", "Dumbbell Walking Lunges", "Bulgarian Split Squat"] },
+          { role: "Primary 3", target: "3 × 12", options: ["Seated Leg Curl Machine", "Lying Leg Curl Machine", "Single Leg Curl Machine"] },
+          { role: "Secondary 1", target: "3 × 12–15", options: ["Leg Extension Machine", "Dumbbell Step-Up", "Split Squat (Bodyweight)"] },
+          { role: "Secondary 2 · Calves", target: "4 × 15", options: ["Standing Calf Raise Machine", "Seated Calf Raise Machine", "Leg Press Calf Raise", "Dumbbell Standing Calf Raise"] },
+          { role: "Core", target: "3 × 12–15", options: ["Hanging Leg Raise", "Ab Wheel Rollout", "Cable Crunch", "Plank"] }
         ]
       },
       {
-        id: "fri", day: "Friday", split: "Upper", title: "Friday — Upper Hypertrophy", sub: "Week 1 · 45 min",
+        id: "fri", day: "Friday", split: "Upper", title: "Friday — Upper Hypertrophy", sub: "3 Primary · 2 Secondary · 1 Core",
         exercises: [
-          { name: "Incline Barbell / DB Press", target: "3 × 10" },
-          { name: "One-Arm Dumbbell Row", target: "3 × 10 / side" },
-          { name: "Dumbbell Shoulder Lateral Raise", target: "3 × 15" },
-          { name: "Rear Delt Fly", target: "3 × 15" },
-          { name: "EZ-Bar Curl Superset w/ Dips", target: "3 × 10–12" }
+          { role: "Primary 1", target: "3 × 10", options: ["Incline Dumbbell Bench Press", "Flat Barbell Bench Press", "Chest Press Machine"] },
+          { role: "Primary 2", target: "3 × 10 / side", options: ["One-Arm Dumbbell Row", "Seated Cable Row", "Lat Pulldown"] },
+          { role: "Primary 3", target: "3 × 10–12", options: ["Dumbbell Overhead Press", "Barbell Overhead Press", "Shoulder Press Machine", "Arnold Press"] },
+          { role: "Secondary 1", target: "3 × 15", options: ["Dumbbell Lateral Raise", "Cable Lateral Raise", "Rear Delt Fly Machine"] },
+          { role: "Secondary 2", target: "3 × 10–12", options: ["EZ-Bar Bicep Curl", "Cable Rope Triceps Pushdown", "Dumbbell Hammer Curl"] },
+          { role: "Core", target: "3 × 45s", options: ["Plank", "Cable Crunch", "Hanging Knee Raise"] }
         ]
       },
       {
-        id: "sat", day: "Saturday", split: "HIIT", title: "Saturday — HIIT & Conditioning", sub: "Week 1 · 25–30 min",
+        id: "sat", day: "Saturday", split: "HIIT", title: "Saturday — HIIT & Conditioning", sub: "Intervals, Conditioning & Core",
         exercises: [
-          { name: "Assault Bike / Treadmill Sprints", target: "8 × 30s on / 60s off" },
-          { name: "Kettlebell Swings", target: "4 × 15" },
-          { name: "Battle Ropes / Burpees", target: "4 × 30s" },
-          { name: "Mountain Climbers", target: "3 × 40s" },
-          { name: "Cooldown Walk & Stretch", target: "5–8 min" }
+          { role: "Conditioning 1", target: "8 × 30s on / 60s off", options: ["Treadmill Sprints", "Assault Bike Intervals", "Rowing Machine Intervals", "Elliptical Intervals"] },
+          { role: "Conditioning 2", target: "4 × 30s", options: ["Battle Ropes", "Burpees", "Jumping Jacks"] },
+          { role: "Conditioning 3", target: "4 × 15", options: ["Kettlebell Swings", "Dumbbell Thrusters", "Box Jumps"] },
+          { role: "Core Finisher", target: "3 × 40s", options: ["Mountain Climbers", "Plank", "Russian Twist"] }
         ]
       }
     ];
 
-    const STORE_KEY = "fortis_temple_log_v1";
+    const MEALS = ["Breakfast", "Lunch", "Snacks", "Dinner"];
+    const SHAKE_CAL = {
+      "None": 0,
+      "Whey Protein — 1 Scoop (120 kcal)": 120,
+      "Whey Protein — 2 Scoops (240 kcal)": 240,
+      "Protein Shake with Milk (260 kcal)": 260,
+      "Plant Protein — 1 Scoop (130 kcal)": 130
+    };
+
+    const STORE_KEY = "fortis_temple_log_v3";
     let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
       unit: "lbs",
       activeDay: "mon",
       logs: {},
-      history: [],
-      notes: []
+      history: []
     };
+
+    function getDayLog(id) {
+      const today = new Date().toISOString().split("T")[0];
+      if (!state.logs[id]) {
+        state.logs[id] = {
+          date: today,
+          bw: "",
+          items: {},
+          meals: {},
+          shake: "None",
+          water: "",
+          extraName: "",
+          extraTime: "",
+          extraCal: ""
+        };
+      }
+      return state.logs[id];
+    }
 
     function save() {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
       renderHeaderStats();
+      updateDailyCalTotal();
     }
 
     // Tabs
@@ -725,18 +783,16 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        ["training", "timeline", "archive", "analytics", "protocol"].forEach(t => {
+        ["daily", "timeline", "analytics", "protocol"].forEach(t => {
           document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         });
         if (tab === "timeline") renderTimeline();
-        if (tab === "archive") renderArchive();
         if (tab === "analytics") renderAnalytics();
       });
     });
 
     function renderDayStrip() {
-      const strip = document.getElementById("day-strip");
-      strip.innerHTML = SPLIT.map(d => `
+      document.getElementById("day-strip").innerHTML = SPLIT.map(d => `
         <button class="day-btn ${d.id === state.activeDay ? "active" : ""}" onclick="selectDay('${d.id}')">
           <span class="day-name">${d.day.slice(0, 3)}</span>
           <span class="day-split">${d.split}</span>
@@ -753,77 +809,112 @@
 
     function renderSession() {
       const d = SPLIT.find(x => x.id === state.activeDay) || SPLIT[0];
+      const log = getDayLog(d.id);
       document.getElementById("session-heading").textContent = d.title;
       document.getElementById("session-sub").textContent = d.sub;
-
-      const dateInput = document.getElementById("session-date");
-      const today = new Date().toISOString().split("T")[0];
-      const log = state.logs[d.id] || { date: today, bw: "", items: {} };
-      dateInput.value = log.date || today;
-      document.getElementById("body-weight").value = log.bw || "";
+      document.getElementById("session-date").value = log.date;
+      document.getElementById("body-weight").value = log.bw;
       document.getElementById("weight-unit").value = state.unit;
+      document.getElementById("protein-shake").value = log.shake || "None";
+      document.getElementById("water-intake").value = log.water || "";
+      document.getElementById("extra-name").value = log.extraName || "";
+      document.getElementById("extra-time").value = log.extraTime || "";
+      document.getElementById("extra-cal").value = log.extraCal || "";
 
-      const list = document.getElementById("exercise-list");
-      list.innerHTML = d.exercises.map((ex, idx) => {
-        const entry = (log.items && log.items[idx]) || { s1: "", s2: "", s3: "" };
+      // Exercises
+      document.getElementById("exercise-list").innerHTML = d.exercises.map((ex, idx) => {
+        const entry = log.items[idx] || { selected: ex.options[0], s1: "", s2: "", s3: "" };
+        const opts = ex.options.map(o => `<option value="${o}" ${entry.selected === o ? "selected" : ""}>${o}</option>`).join("");
         return `
           <div class="exercise-row">
             <div class="ex-info">
-              <div class="ex-name">${ex.name}</div>
+              <span class="ex-role">${ex.role}</span>
+              <select class="ex-select" onchange="updateEx('${d.id}', ${idx}, 'selected', this.value)">${opts}</select>
               <div class="ex-target">Target: ${ex.target}</div>
             </div>
             <div>
-              <span class="ex-col-label">Set 1 (${state.unit} × reps)</span>
-              <input class="ex-input" type="text" placeholder="e.g. 135x10" value="${entry.s1}" onchange="updateSet('${d.id}', ${idx}, 's1', this.value)" />
+              <span class="ex-col-label">Set 1 (${state.unit}×reps)</span>
+              <input class="ex-input" type="text" placeholder="e.g. 20x10" value="${entry.s1}" onchange="updateEx('${d.id}', ${idx}, 's1', this.value)" />
             </div>
             <div>
-              <span class="ex-col-label">Set 2 (${state.unit} × reps)</span>
-              <input class="ex-input" type="text" placeholder="e.g. 135x9" value="${entry.s2}" onchange="updateSet('${d.id}', ${idx}, 's2', this.value)" />
+              <span class="ex-col-label">Set 2 (${state.unit}×reps)</span>
+              <input class="ex-input" type="text" placeholder="e.g. 20x10" value="${entry.s2}" onchange="updateEx('${d.id}', ${idx}, 's2', this.value)" />
             </div>
             <div>
-              <span class="ex-col-label">Set 3 (${state.unit} × reps)</span>
-              <input class="ex-input" type="text" placeholder="e.g. 135x8" value="${entry.s3}" onchange="updateSet('${d.id}', ${idx}, 's3', this.value)" />
+              <span class="ex-col-label">Set 3 (${state.unit}×reps)</span>
+              <input class="ex-input" type="text" placeholder="e.g. 20x8" value="${entry.s3}" onchange="updateEx('${d.id}', ${idx}, 's3', this.value)" />
             </div>
-            <button class="btn btn-ghost" style="padding:8px 12px;" onclick="setTimer(90); if(!timerInt) toggleTimer();">90s</button>
+            <button class="btn btn-ghost" style="padding:8px 11px;" onclick="setTimer(90); if(!timerInt) toggleTimer();">90s</button>
           </div>
         `;
       }).join("");
+
+      // Meals
+      document.getElementById("meal-grid").innerHTML = MEALS.map(m => {
+        const mLog = log.meals[m] || { food: "", weight: "", cal: "" };
+        return `
+          <div class="meal-box">
+            <h3>${m}</h3>
+            <div class="meal-row">
+              <input type="text" placeholder="Food item" value="${mLog.food}" oninput="updateMeal('${d.id}', '${m}', 'food', this.value)" />
+              <input type="text" placeholder="Weight (g/oz)" value="${mLog.weight}" oninput="updateMeal('${d.id}', '${m}', 'weight', this.value)" />
+              <input type="number" placeholder="kcal" value="${mLog.cal}" oninput="updateMeal('${d.id}', '${m}', 'cal', this.value)" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateDailyCalTotal();
     }
 
-    function updateSet(dayId, idx, field, val) {
-      if (!state.logs[dayId]) state.logs[dayId] = { date: document.getElementById("session-date").value, bw: "", items: {} };
-      if (!state.logs[dayId].items[idx]) state.logs[dayId].items[idx] = { s1: "", s2: "", s3: "" };
-      state.logs[dayId].items[idx][field] = val;
+    function updateEx(dayId, idx, field, val) {
+      const log = getDayLog(dayId);
+      if (!log.items[idx]) log.items[idx] = { selected: "", s1: "", s2: "", s3: "" };
+      log.items[idx][field] = val;
       save();
     }
 
-    document.getElementById("session-date").addEventListener("change", (e) => {
-      if (!state.logs[state.activeDay]) state.logs[state.activeDay] = { date: e.target.value, bw: "", items: {} };
-      state.logs[state.activeDay].date = e.target.value;
+    function updateMeal(dayId, meal, field, val) {
+      const log = getDayLog(dayId);
+      if (!log.meals[meal]) log.meals[meal] = { food: "", weight: "", cal: "" };
+      log.meals[meal][field] = val;
       save();
-    });
+    }
 
-    document.getElementById("body-weight").addEventListener("input", (e) => {
-      if (!state.logs[state.activeDay]) state.logs[state.activeDay] = { date: document.getElementById("session-date").value, bw: "", items: {} };
-      state.logs[state.activeDay].bw = e.target.value;
-      save();
-    });
+    function getDailyCalories(log) {
+      let sum = 0;
+      MEALS.forEach(m => {
+        const c = parseFloat((log.meals[m] && log.meals[m].cal) || 0);
+        if (!isNaN(c)) sum += c;
+      });
+      sum += SHAKE_CAL[log.shake || "None"] || 0;
+      return Math.round(sum);
+    }
 
-    document.getElementById("weight-unit").addEventListener("change", (e) => {
-      state.unit = e.target.value;
-      save();
-      renderSession();
-    });
+    function updateDailyCalTotal() {
+      const total = getDailyCalories(getDayLog(state.activeDay));
+      document.getElementById("daily-cal-total").textContent = `${total} kcal`;
+    }
+
+    document.getElementById("session-date").addEventListener("change", e => { getDayLog(state.activeDay).date = e.target.value; save(); });
+    document.getElementById("body-weight").addEventListener("input", e => { getDayLog(state.activeDay).bw = e.target.value; save(); });
+    document.getElementById("weight-unit").addEventListener("change", e => { state.unit = e.target.value; save(); renderSession(); });
+    document.getElementById("protein-shake").addEventListener("change", e => { getDayLog(state.activeDay).shake = e.target.value; save(); });
+    document.getElementById("water-intake").addEventListener("input", e => { getDayLog(state.activeDay).water = e.target.value; save(); });
+    document.getElementById("extra-name").addEventListener("input", e => { getDayLog(state.activeDay).extraName = e.target.value; save(); });
+    document.getElementById("extra-time").addEventListener("input", e => { getDayLog(state.activeDay).extraTime = e.target.value; save(); });
+    document.getElementById("extra-cal").addEventListener("input", e => { getDayLog(state.activeDay).extraCal = e.target.value; save(); });
 
     document.getElementById("complete-btn").addEventListener("click", () => {
       const d = SPLIT.find(x => x.id === state.activeDay);
-      const date = document.getElementById("session-date").value || new Date().toISOString().split("T")[0];
-      const bw = document.getElementById("body-weight").value;
+      const log = getDayLog(state.activeDay);
       state.history.unshift({
-        date,
+        date: log.date,
         day: d.day,
         split: d.split,
-        bw: bw ? `${bw} ${state.unit}` : "—"
+        bw: log.bw ? `${log.bw} ${state.unit}` : "—",
+        cal: `${getDailyCalories(log)} kcal`,
+        water: log.water ? `${log.water} L` : "—"
       });
       save();
       const btn = document.getElementById("complete-btn");
@@ -832,7 +923,7 @@
       setTimeout(() => {
         btn.textContent = "Mark Session Complete";
         btn.classList.remove("btn-done");
-      }, 1800);
+      }, 1600);
     });
 
     function renderHeaderStats() {
@@ -842,48 +933,31 @@
     function renderTimeline() {
       const el = document.getElementById("timeline-list");
       if (!state.history.length) {
-        el.innerHTML = `<p style="color:var(--muted);">No completed sessions yet. Log a workout on the Training tab.</p>`;
+        el.innerHTML = `<p style="color:var(--muted);">No completed sessions yet.</p>`;
         return;
       }
       el.innerHTML = state.history.map(h => `
         <div class="timeline-item">
           <div>
             <strong style="color:var(--gold-light); font-family:var(--font-serif);">${h.day} — ${h.split}</strong>
-            <div style="font-size:0.78rem; color:var(--muted); font-family:var(--font-mono);">${h.date}</div>
+            <div style="font-size:0.76rem; color:var(--muted); font-family:var(--font-mono);">${h.date}</div>
           </div>
-          <span class="pill">BW <strong>${h.bw}</strong></span>
-        </div>
-      `).join("");
-    }
-
-    function addArchiveNote() {
-      const inp = document.getElementById("note-input");
-      if (!inp.value.trim()) return;
-      state.notes.unshift({ date: new Date().toISOString().split("T")[0], text: inp.value.trim() });
-      inp.value = "";
-      save();
-      renderArchive();
-    }
-
-    function renderArchive() {
-      const el = document.getElementById("archive-list");
-      if (!state.notes.length) {
-        el.innerHTML = `<p style="color:var(--muted);">No check-in notes saved yet.</p>`;
-        return;
-      }
-      el.innerHTML = state.notes.map(n => `
-        <div class="timeline-item">
-          <div>${n.text}</div>
-          <span class="pill">${n.date}</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="pill">BW <strong>${h.bw}</strong></span>
+            <span class="pill">KCAL <strong>${h.cal || "—"}</strong></span>
+            <span class="pill">H2O <strong>${h.water || "—"}</strong></span>
+          </div>
         </div>
       `).join("");
     }
 
     function renderAnalytics() {
+      const log = getDayLog(state.activeDay);
       document.getElementById("stat-sessions").textContent = state.history.length;
-      document.getElementById("stat-unit").textContent = state.unit;
       const latest = state.history.find(h => h.bw && h.bw !== "—");
       document.getElementById("stat-bw").textContent = latest ? latest.bw : "—";
+      document.getElementById("stat-cal").textContent = `${getDailyCalories(log)}`;
+      document.getElementById("stat-water").textContent = log.water ? `${log.water} L` : "0 L";
     }
 
     function exportData() {
@@ -921,27 +995,15 @@
       const s = String(timerSec % 60).padStart(2, "0");
       document.getElementById("timer-display").textContent = `${m}:${s}`;
     }
-    function setTimer(sec) {
-      timerSec = sec;
-      updateTimerDisplay();
-    }
+    function setTimer(sec) { timerSec = sec; updateTimerDisplay(); }
     function toggleTimer() {
       const btn = document.getElementById("timer-toggle");
-      if (timerInt) {
-        clearInterval(timerInt);
-        timerInt = null;
-        btn.textContent = "Start";
-        return;
-      }
+      if (timerInt) { clearInterval(timerInt); timerInt = null; btn.textContent = "Start"; return; }
       btn.textContent = "Pause";
       timerInt = setInterval(() => {
-        if (timerSec > 0) {
-          timerSec--;
-          updateTimerDisplay();
-        } else {
-          clearInterval(timerInt);
-          timerInt = null;
-          btn.textContent = "Start";
+        if (timerSec > 0) { timerSec--; updateTimerDisplay(); }
+        else {
+          clearInterval(timerInt); timerInt = null; btn.textContent = "Start";
           try {
             const ctx = new (window.AudioContext || window.webkitAudioContext)();
             const osc = ctx.createOscillator();

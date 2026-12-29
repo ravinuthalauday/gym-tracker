@@ -1,16 +1,17 @@
-# FORTIS TEMPLE — Personal Training Log
+# FORTIS TEMPLE — Personal Training & Nutrition Log (v3)
 
-An offline-first Progressive Web App (PWA) for daily gym tracking.
+Offline-first PWA for daily gym tracking and nutrition logging.
 
-## Weekly Split
-- **Monday:** Push & Core
-- **Tuesday:** Pull & Posture
-- **Wednesday:** Flex (Arms, Core & Mobility)
-- **Thursday:** Lower (Strength & Stability)
-- **Friday:** Upper (Hypertrophy & Balance)
-- **Saturday:** HIIT & Conditioning
+## Files to Upload to GitHub
+- `index.html`
+- `sw.js`
+- `manifest.json`
+- `fortis-temple.jpeg` (your exact Fortis Temple logo image)
 
-## Setup
-1. If you want your exact JPEG logo (`Fortis Temple.jpeg`) to appear everywhere instead of `logo.svg`, save it into this same folder as **`fortis-temple.jpeg`**.
-2. Open `index.html` directly in your browser, or upload all files in this folder to a GitHub repository and enable **GitHub Pages**.
-3. On iPhone Safari, tap **Share -> Add to Home Screen** to install it like a native app.
+## What's New
+- **Monday (Push):** Pec Deck Fly, Incline Dumbbell Press, Flat Bench Press, Chest Dips, Overhead Cable Extensions, Rope Pushdown, and Core.
+- **Wednesday (Flex):** Forearms, light arms, core, and light Treadmill/Elliptical cardio.
+- **Thursday (Lower):** Calf Raises in place of Deadlift.
+- **Lyfta-Friendly Dropdowns:** Full, clear exercise names (no abbreviations like OHP) for every slot.
+- **Same-Page Nutrition & Daily Log:** Breakfast, Lunch, Snacks, Dinner (with weight + estimated calories), Protein Shake dropdown, Water Intake tracker, and Additional Workout (Time + Calories Burnt).
+- **Analytics & Notes:** Session counts, body weight tracking, calorie/water summaries, JSON backup/restore, and clear usage notes at the bottom.
